@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Beyond Automation">
+  <defs>
+    <style>
+      .ring{fill:none;stroke:#22d3ee;stroke-width:1.35;opacity:.9}
+      .ring-soft{fill:none;stroke:#7dd3fc;stroke-width:1;opacity:.35;stroke-dasharray:1.5 2.5}
+      .gear{fill:#eaf4ff;transform-box:fill-box;transform-origin:center}
+      .hub{fill:#07111f}
+      .g1{animation:spin1 1.7s cubic-bezier(.4,0,.2,1) 1}
+      .g2{animation:spin2 1.7s cubic-bezier(.4,0,.2,1) 1}
+      .g3{animation:spin3 1.7s cubic-bezier(.4,0,.2,1) 1}
+      .a-stroke{
+        fill:none;stroke:#22d3ee;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+        stroke-dasharray:56;stroke-dashoffset:56;opacity:0;
+        animation:drawA 1s ease forwards;animation-delay:1.25s
+      }
+      .a-fill{fill:#22d3ee;opacity:0;animation:fadeA .4s ease forwards;animation-delay:2.05s}
+      .dim{animation:dimGears .5s ease forwards;animation-delay:2.05s}
+      @keyframes spin1{from{transform:rotate(0)}to{transform:rotate(210deg)}}
+      @keyframes spin2{from{transform:rotate(0)}to{transform:rotate(-175deg)}}
+      @keyframes spin3{from{transform:rotate(0)}to{transform:rotate(155deg)}}
+      @keyframes drawA{0%{opacity:0;stroke-dashoffset:56}12%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+      @keyframes fadeA{to{opacity:.95}}
+      @keyframes dimGears{to{opacity:.18}}
+      @media (prefers-reduced-motion:reduce){
+        .g1,.g2,.g3,.dim{animation:none}
+        .a-stroke{animation:none;opacity:1;stroke-dashoffset:0}
+        .a-fill{animation:none;opacity:.95}
+        .gear{opacity:.18}
+      }
+    </style>
+  </defs>
+
+  <rect width="64" height="64" rx="12" fill="#07111f"/>
+  <circle class="ring" cx="32" cy="32" r="27"/>
+  <circle class="ring-soft" cx="32" cy="32" r="23"/>
+
+  <g class="dim">
+    <!-- large gear -->
+    <g class="gear g1" transform="translate(37 23)">
+      <path d="M0-9.2 1.7-1.2 9.2-1.7 3.5 3.5 5.7 9.2-1.2 5.7-5.7 9.2-3.5 3.5-9.2 1.7-5.7-1.2-9.2-5.7-3.5-3.5-1.7-9.2 1.2-5.7 5.7-9.2 3.5-3.5z"/>
+      <circle class="hub" r="3.1"/>
+    </g>
+    <!-- mid gear -->
+    <g class="gear g2" transform="translate(23 36)">
+      <path d="M0-7.2 1.3-.9 7.2-1.3 2.7 2.7 4.4 7.2-.9 4.4-4.4 7.2-2.7 2.7-7.2 1.3-4.4-.9-7.2-4.4-2.7-2.7-1.3-7.2.9-4.4 4.4-7.2 2.7-2.7z"/>
+      <circle class="hub" r="2.4"/>
+    </g>
+    <!-- small gear -->
+    <g class="gear g3" transform="translate(40 40)">
+      <path d="M0-5.6 1-.7 5.6-1 2.1 2.1 3.5 5.6-.7 3.5-3.5 5.6-2.1 2.1-5.6 1-3.5-.7-5.6-3.5-2.1-2.1-1-5.6.7-3.5 3.5-5.6 2.1-2.1z"/>
+      <circle class="hub" r="1.8"/>
+    </g>
+  </g>
+
+  <!-- A appears after shuffle -->
+  <path class="a-stroke" d="M21 46 L32 17 L43 46 M25.8 35.2 H38.2"/>
+  <path class="a-fill" d="M32 19.2 41.4 44.5H37.2L34.9 37.6H29.1L26.8 44.5H22.6ZM29.9 34.4h4.2L32 27.8Z"/>
+</svg>

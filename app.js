@@ -204,10 +204,10 @@ try {
 } catch {}
 const route = location.pathname.replace(/\/$/, '') || '/';
 if (route === '/services') location.replace('/');
-const symbolSrc = '/assets/symbol-warm.png';
-const logo = `<span class="brand-symbol"><img src="${symbolSrc}" alt="" width="52" height="46"></span><span>Beyond<br>Automation</span>`;
-const header = `<div class="top-bar"><div class="top-bar-inner">${config.launch ? '' : `<p class="top-bar-note">Website preview · ${config.preview ? 'Test enquiries stay on this Mac. Booking is not connected.' : 'Private review · connected services enabled.'}</p>`}<a class="top-bar-support" href="/contact">${icon('help')}<span>Customer Support</span></a><a class="top-bar-enquiries" href="mailto:hello@beyond-automation.co.uk"><span>New Enquiries</span>${icon('mail')}<span>hello@beyond-automation.co.uk</span></a></div></div><header class="header"><div class="wide nav"><a class="brand" href="/" aria-label="Beyond Automation home">${logo}</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span><span></span></button><nav id="navigation" aria-label="Main navigation">${[['/about','About'],['/case-study','Case study'],['/contact','Contact']].map(([p,n]) => `<a href="${p}" ${route===p ? 'aria-current="page"' : ''}>${n}</a>`).join('')}<a class="nav-cta" href="/book" ${route==='/book'?'aria-current="page"':''}>Book a Consultation</a></nav></div></header>`;
-const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Beyond Automation home">${logo}</a><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>© ${new Date().getFullYear()} Beyond Automation.</p></div></footer>`;
+const logo = `<div id="header-emblem-host" class="header-emblem-host" aria-hidden="true"></div>`;
+const header = `<header class="site-header"><div class="site-header-inner"><span class="crosshair site-crosshair site-crosshair-left" aria-hidden="true"></span><span class="crosshair site-crosshair site-crosshair-right" aria-hidden="true"></span><a href="/" class="site-brand" aria-label="Beyond Automation home">${logo}</a><nav class="site-nav" aria-label="Primary navigation"><button type="button" data-nav-target="AI Solutions" class="nav-item">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="nav-item">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="nav-item">Custom Systems</button><button type="button" data-nav-target="Projects" class="nav-item">Projects</button></nav><div class="site-header-actions"><div class="site-clock-wrap"><span class="site-clock-dot"></span><span id="london-time-desktop" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta">Book your free consultation</button><button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="site-menu-toggle"><svg id="icon-hamburger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div><div id="mobile-drawer" class="site-mobile-drawer hidden"><div class="site-mobile-drawer-inner"><button type="button" data-nav-target="AI Solutions" class="site-mobile-link">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="site-mobile-link">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="site-mobile-link">Custom Systems</button><button type="button" data-nav-target="Projects" class="site-mobile-link">Projects</button><div class="site-mobile-meta"><div class="site-clock-wrap site-clock-wrap-mobile"><span class="site-clock-dot"></span><span id="london-time-mobile" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta site-cta-mobile">Book your free consultation</button></div></div></div></header>`;
+const modalUi = `<div id="consultation-modal" class="consult-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div id="modal-backdrop" class="consult-modal-backdrop"></div><div class="consult-modal-panel"><div class="consult-modal-hairline"></div><div class="consult-modal-head"><div><span class="consult-modal-kicker">Free Initial Consultation</span><h2 id="modal-heading">Start with a free conversation</h2><p>Tell us what’s slowing your business down or what you want to build.</p></div><button type="button" id="modal-close-btn" class="consult-modal-close" aria-label="Close consultation modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div><form id="booking-form" class="consult-form"><div><label class="consult-label">Meeting Format</label><div class="consult-format-grid"><button type="button" data-meeting-format="Meet in London" class="format-choice is-active"><span class="format-dot"></span>Meet in London</button><button type="button" data-meeting-format="Meet Online" class="format-choice"><span class="format-dot"></span>Meet Online</button></div></div><div class="consult-grid"><label><span class="consult-label">Name</span><input id="input-name" type="text" required placeholder="Alex Morgan"></label><label><span class="consult-label">Work Email</span><input id="input-email" type="email" required placeholder="alex@company.co.uk"></label></div><label><span class="consult-label">Company</span><input id="input-company" type="text" placeholder="Company or organisation name"></label><label><span class="consult-label">Project Brief</span><textarea id="input-goal" rows="3" placeholder="e.g. Voice AI agent for bookings, building a rapid POC, or custom CRM automation..."></textarea></label><div class="consult-form-row"><span class="consult-note">Preview only. No email is sent from this modal.</span><button type="submit" class="consult-submit">Save this enquiry preview<span>→</span></button></div></form><div id="booking-confirmation" class="consult-confirmation hidden"><div class="consult-confirmation-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div><span class="consult-modal-kicker">Saved On This Mac</span><h3>No enquiry was sent yet</h3><p id="confirmation-details">This preview stays local only. Use the real enquiry form when you want to send it.</p></div><button type="button" id="modal-done-btn" class="consult-done">Back to header</button></div></div></div><div id="nav-toast" class="nav-toast"><div class="nav-toast-inner"><span class="nav-toast-dot"></span><span id="nav-toast-text">Header-only preview</span></div></div>`;
+const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Beyond Automation home"><span>Beyond<br>Automation</span></a><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>© ${new Date().getFullYear()} Beyond Automation.</p></div></footer>`;
 const cta = `<section class="container"><div class="cta-strip">${icon('calendar')}<div><h2>Let’s explore what automation can do for your business.</h2><p>Start with a free 30-minute phone call. No obligation.</p></div><a class="button" href="/book">Book a Consultation</a></div></section>`;
 const wave = `<div class="wave-art" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="wave w${i}"></i>`).join('')}</div>`;
 const hero = (eyebrow, title, text, extra='') => `<section class="page-hero">${wave}<div class="container"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1>${text ? `<p class="hero-copy">${text}</p>` : ''}${extra}</div></section>`;
@@ -260,239 +260,453 @@ const homeFaqs = [
  ['Who owns the workflows, code and third-party accounts?', 'You do. Telephony, WhatsApp Business, email, calendar and automation accounts sit in your business name. At handover you receive access, documentation and a clean plain-English summary of how everything connects.'],
  ['How do you stop quotes, invoices or bookings going wrong?', 'Outbound money, quotes and sensitive client replies sit behind human approval buttons until you trust a narrow rule. Duplicate protection ensures automated email link scanners or repeat clicks cannot trigger an action twice.'],
  ['What happens when WhatsApp, our calendar or accounting software changes?', 'We build on official APIs rather than brittle browser hacks, keep email or SMS fallbacks ready if a channel stalls, and verify builds with a software engineer before launch. Every project starts with a year of technical advice and one included update, with optional ongoing care as your tools evolve.'],
- ['Do we need to replace the software our team already uses?', 'No. We connect the inbox, calendar, spreadsheets, CRM and accounting packages your team already opens every day — including the custom columns and informal workarounds nobody wrote down.']
+ ['Do we need to replace the software our team already uses?', 'No. We connect the inbox, calendar, spreadsheets, CRM and accounting packages your team already opens every day, including the custom columns and informal workarounds nobody wrote down.']
 ];
-function home() {
- const firstWeek = weekPlaybackData.tue;
- return `<section class="top-hero">
-  <div class="hero-field" aria-hidden="true"></div>
-  <img class="top-hero-mark" src="/assets/symbol-warm.png" alt="" width="547" height="485">
-  <div class="wide top-hero-inner">
-   <div class="top-hero-copy">
-    <h1>Business Automation for <span>Smarter, Simpler Admin</span></h1>
+const moment = (title, text) => `<article class="story-moment" data-moment><h3>${title}</h3><p>${text}</p></article>`;
+const projectStory = (title, challenge, solution, result, after = '') => `<article class="story-project" data-guide>
+ <h3 class="story-project-title" data-moment>${title}</h3>
+ <div class="story-project-beats">
+  <div class="story-beat" data-moment><h4>The challenge</h4><p>${challenge}</p></div>
+  <div class="story-beat" data-moment><h4>The solution</h4><p>${solution}</p></div>
+  <div class="story-beat story-beat-result" data-moment><h4>The result</h4><p>${result}</p></div>
+ </div>
+ ${after}
+</article>`;
+const serviceNote = (title, text, label, kind) => `<article class="service-note"><div class="service-note-top"><span class="service-note-square" aria-hidden="true"></span><span class="service-note-tag">${label}</span></div><h3>${title}</h3><div class="service-note-body"><div class="service-note-visual note-visual-${kind}" aria-hidden="true"></div><div class="service-note-copy"><p>${text}</p></div></div></article>`;
+const projectsList = [
+ {title:'Booking Automation for a Thai Massage Business', short:'Thai massage bookings', demo:'booking', challenge:'A large Thai massage business in London, with 10 treatment rooms, had used an online booking system for years. Many of its older customers still preferred to book by phone or WhatsApp. The business employed two receptionists in shifts to handle bookings from 8am to 8pm.', solution:'Using hours of recorded customer calls provided by the client, Beyond Automation developed a voice bot to answer calls and book appointments. We also built a WhatsApp chatbot. Both bots connect directly to the business’s booking system.', result:'The business no longer needs the two receptionists to manage bookings, saving the cost of two salaries each month and removing the need to staff reception throughout the day.', cta:true},
+ {title:'Helping a Dropshipping Business Regain Its Competitive Edge', short:'Dropshipping', demo:'dropship', challenge:'After 10 years in business, this established dropshipping retailer had built a large e-commerce operation with strong, stable revenues. But newer, more technology-focused competitors began using automation to find lower-cost products faster.', solution:'Beyond Automation researched the market and analysed the client’s competitors. We then built an advanced custom scraper and supporting infrastructure to automate product discovery and help the client respond more effectively to changes in the market.', result:'The new system helped the client regain its competitive edge and supported further business growth.'},
+ {title:'Custom CRM for a Large Estate Agency', short:'Estate agency CRM', demo:'crm', challenge:'A large estate agency needed a CRM tailored to the way its teams manage leads, clients and property enquiries.', solution:'Beyond Automation designed and built a custom CRM around the agency’s requirements, bringing key customer and business information into one place.', result:'The agency gained a system shaped around its operations and a clearer way to manage customer relationships and business activity.'},
+ {title:'Automated Student Attendance for a Large College', short:'College attendance', demo:'attendance', challenge:'A large college had frequent gaps in its attendance records. Teachers did not always record every student present in class, despite repeated reminders from management.', solution:'After assessing the college’s attendance process, Beyond Automation developed a facial recognition system that identifies students and records their attendance in the college’s system.', result:'Attendance was recorded more consistently, reducing the gaps caused by missed manual roll calls and giving the college a clearer record of who was in class.'}
+];
+const projectDemo = {
+ booking: `<div class="pd pd-booking"><div class="pd-panel pd-call"><p class="pd-label">Incoming call · Voice bot</p><div class="pd-wave">${Array.from({length: 30}, (_, i) => `<span data-wd="${(i * 0.03).toFixed(2)}"></span>`).join('')}</div><p class="pd-line pd-line-1"><b>Caller</b>Can I book a massage on Friday?</p><p class="pd-line pd-line-2"><b>Bot</b>Friday at 06:30 is free. Shall I book it?</p><p class="pd-line pd-line-3"><b>Caller</b>Yes, please.</p></div><div class="pd-panel pd-diary"><p class="pd-label">Booking system</p><ul class="pd-slots"><li><span>06:00</span><span class="pd-state">Free</span></li><li class="pd-slot-book"><span>06:30</span><span class="pd-state"><span class="pd-free">Free</span><span class="pd-booked">Booked</span></span></li><li><span>07:00</span><span class="pd-state">Free</span></li></ul><p class="pd-wa">WhatsApp: Friday 06:30 is confirmed.</p></div></div>`,
+ dropship: `<div class="pd pd-drop"><div class="pd-panel"><p class="pd-label">Supplier scan</p><div class="pd-bar"><span></span></div><ul class="pd-rows"><li><span>Item 0412</span><span>£14.20</span><span></span></li><li><span>Item 0977</span><span>£9.80</span><span></span></li><li class="pd-hit"><span>Item 1103</span><span>£6.45</span><em class="pd-tag">Lower cost</em></li><li><span>Item 1290</span><span>£11.10</span><span></span></li><li class="pd-hit pd-hit-2"><span>Item 1358</span><span>£5.95</span><em class="pd-tag">Lower cost</em></li></ul></div><div class="pd-panel"><p class="pd-label">Market response</p><div class="pd-bars">${[38, 52, 46, 64, 58, 74, 70, 88].map((h, n) => `<span data-h="${h}" data-i="${n}"></span>`).join('')}</div></div></div>`,
+ crm: `<div class="pd pd-crm"><div class="pd-crm-top" role="tablist" aria-label="CRM views">${['Leads', 'Clients', 'Enquiries'].map((t, i) => `<button type="button" role="tab" class="pd-tab${i === 0 ? ' is-on' : ''}" id="crm-tab-${i}" aria-selected="${i === 0}" aria-controls="crm-view-${i}" tabindex="${i === 0 ? 0 : -1}">${t}</button>`).join('')}</div><div class="pd-view pd-board" id="crm-view-0" role="tabpanel" aria-labelledby="crm-tab-0"><div class="pd-col"><p>New enquiry</p><div class="pd-card">2-bed flat, Hackney</div><div class="pd-card">Studio, Camden</div></div><div class="pd-col"><p>Viewing booked</p><div class="pd-card">3-bed house, Islington</div><div class="pd-card pd-card-move">Flat, Clapham</div></div><div class="pd-col"><p>Offer made</p><div class="pd-card">1-bed, Greenwich</div></div><div class="pd-col"><p>Completed</p><div class="pd-card pd-card-done">Maisonette, Kew</div></div></div><div class="pd-view pd-list" id="crm-view-1" role="tabpanel" aria-labelledby="crm-tab-1" hidden><ul><li class="pd-list-head"><span>Client</span><span>Looking for</span><span>Stage</span></li><li><span>Client 0142</span><span>2-bed flat, Hackney</span><em>New enquiry</em></li><li><span>Client 0151</span><span>3-bed house, Islington</span><em>Viewing booked</em></li><li><span>Client 0163</span><span>Flat, Clapham</span><em>Offer made</em></li><li><span>Client 0170</span><span>Maisonette, Kew</span><em>Completed</em></li></ul></div><div class="pd-view pd-list" id="crm-view-2" role="tabpanel" aria-labelledby="crm-tab-2" hidden><ul><li class="pd-list-head"><span>Source</span><span>Enquiry</span><span>Status</span></li><li><span>Website form</span><span>Studio, Camden: is it still available?</span><em>New</em></li><li><span>Phone</span><span>2-bed flat, Hackney: request a viewing</span><em>Assigned</em></li><li><span>Email</span><span>Flat, Clapham: offer details</span><em>Replied</em></li><li><span>Website form</span><span>1-bed, Greenwich: arrange a survey</span><em>Replied</em></li></ul></div></div>`,
+ attendance: `<div class="pd pd-att"><div class="pd-panel pd-room"><p class="pd-label">Classroom camera</p><div class="pd-grid">${Array.from({length: 12}, (_, i) => `<div class="pd-seat" data-c="${i % 6}"><i></i><span>Student ${String(i + 1).padStart(2, '0')}</span><b>Present</b></div>`).join('')}</div><div class="pd-scanner"></div></div><div class="pd-panel pd-record"><p class="pd-label">Attendance record</p><p class="pd-count">Recorded <strong>12</strong> of 12</p><p class="pd-note">Students are identified as they sit down and logged in the college system.</p></div></div>`
+};
+const projectSlide = (p, i) => `<article class="proj-slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${projectsList.length}: ${p.title}" data-proj-slide="${i}"${i === 0 ? '' : ' inert'}>
+ <h3 class="proj-title">${p.title}</h3>
+ <div class="proj-demo"${p.demo === 'crm' ? ' role="group" aria-label="Illustrative CRM demo"' : ' aria-hidden="true"'}><span class="proj-demo-tag">Illustrative demo</span>${projectDemo[p.demo]}</div>
+ <div class="proj-beats">
+  <div class="proj-beat"><h4>The challenge</h4><p>${p.challenge}</p></div>
+  <div class="proj-beat"><h4>The solution</h4><p>${p.solution}</p></div>
+  <div class="proj-beat"><h4>The result</h4><p>${p.result}</p></div>
+ </div>
+ ${p.cta ? `<div class="proj-cta"><p>Looking to automate customer bookings? Book your free consultation in London or online.</p><a class="proj-cta-btn" href="/book">Talk to us for free</a></div>` : ''}
+</article>`;
+const selectedProjectsSection = `<section class="projects-scene" id="selected-projects" data-stage="selected-projects" aria-labelledby="selected-projects-heading">
+ <div class="projects-inner">
+  <p class="poc-kicker"><span class="poc-square" aria-hidden="true"></span>Projects</p>
+  <h2 id="selected-projects-heading" class="projects-title">Selected Projects</h2>
+  <p class="projects-hint">${projectsList.length} case studies · use the arrows or tabs to browse</p>
+  <div class="proj-carousel" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Selected Projects">
+   <div class="proj-tabs">${projectsList.map((p, i) => `<button type="button" class="proj-tab${i === 0 ? ' is-active' : ''}" data-proj-dot="${i}" aria-label="Show project ${i + 1}: ${p.short}"${i === 0 ? ' aria-current="true"' : ''}><small>${String(i + 1).padStart(2, '0')}</small>${p.short}</button>`).join('')}</div>
+   <button type="button" class="proj-hit proj-hit-prev" tabindex="-1" aria-hidden="true"></button>
+   <button type="button" class="proj-hit proj-hit-next" tabindex="-1" aria-hidden="true"></button>
+   <div class="proj-viewport" id="proj-viewport"><div class="proj-track" id="proj-track">${projectsList.map(projectSlide).join('')}</div></div>
+   <button type="button" class="proj-side proj-side-prev" id="proj-prev" aria-label="Previous project"><span aria-hidden="true">←</span><em aria-hidden="true">Prev</em></button>
+   <button type="button" class="proj-side proj-side-next" id="proj-next" aria-label="Next project"><span aria-hidden="true">→</span><em aria-hidden="true">Next</em></button>
+   <div class="proj-controls">
+    <span class="proj-count" aria-live="polite"><strong>01</strong> / ${String(projectsList.length).padStart(2, '0')}</span>
+    <button type="button" class="proj-pause" id="proj-pause" aria-pressed="false">Pause</button>
    </div>
   </div>
- </section>
-
- <section class="top-intro">
-  <div class="top-intro-blob" aria-hidden="true"></div>
-  <div class="container top-intro-inner">
-   <h2>${esc(servicesHeading)}</h2>
-   <span class="top-intro-rule" aria-hidden="true"></span>
-  </div>
- </section>
-
- <section class="section jobs">
-  <div class="container">
-   <h2 class="tool-lead">${esc(servicesLead)}</h2>
-   <ul class="tool-grid">
-    ${services.filter(([id]) => id !== 'unsure').map(([, ic, name, desc]) => `<li><a href="/book">${icon(ic)}<h3>${name}</h3><p>${desc}</p></a></li>`).join('')}
-   </ul>
-   <ul class="value-list">
-    <li>${icon('clock')}<h3>Increased productivity</h3><p>Free up your teams from repetitive tasks so they can focus on higher-value work.</p></li>
-    <li>${icon('chart')}<h3>Smarter decision making</h3><p>Use AI insights to support faster, more informed business decisions.</p></li>
-    <li>${icon('layers')}<h3>Reduced operational complexity</h3><p>Simplify processes with intelligent automation that works alongside your people.</p></li>
-    <li>${icon('star')}<h3>Future-ready technology</h3><p>Build AI capabilities that scale with your business, from initial use cases through to enterprise-wide adoption.</p></li>
-    <li>${icon('shield')}<h3>Confidence in security and compliance</h3><p>Implement AI safely with clear governance and protection for your data.</p></li>
-   </ul>
-  </div>
- </section>
-
- ${reviewsSection()}
-
- <section class="section process-section">
-  <div class="container">
-   <ol class="path">
-    <li><span class="path-n">1</span><h3>A free 30-min call</h3><p>We listen to how work moves through your week today. No obligation.</p></li>
-    <li><span class="path-n">2</span><h3>Map &amp; agree scope</h3><p>Choose one focused build or office shadowing, with clear boundaries and approval steps.</p></li>
-    <li><span class="path-n">3</span><h3>Build, test &amp; review</h3><p>Tested on real examples and reviewed by an engineer before entering your working day.</p></li>
-   </ol>
-  </div>
- </section>
-
- ${cta}
-
- <section class="section faq-section">
-  <div class="container faq-wrap">
-   <div class="section-heading">
-    <h2>Common questions</h2>
-   </div>
-   <div class="faq-list" id="home-faqs">
-    ${homeFaqs.map(([q, a], i) => `<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-${i}"><span>${q}</span><i aria-hidden="true">+</i></button><div class="faq-a" id="faq-a-${i}" hidden><p>${a}</p></div></div>`).join('')}
-   </div>
-  </div>
- </section>`;
-}
-function setupCallDemo() {
- const demo = $('#call-demo');
- if (!demo) return;
- const panel = demo.querySelector('.call-demo');
- const captions = demo.querySelector('[data-call-captions]');
- const timer = demo.querySelector('[data-call-time]');
- const items = [...demo.querySelectorAll('[data-auto]')];
- const labels = { caller: 'Caller', ai: 'AI tool' };
- const script = [
-  { who: 'ai', text: 'Good evening, how can I help?' },
-  { who: 'caller', text: 'Hi, I need a boiler service. Have you got anything free after six this week?' },
-  { who: 'ai', text: 'Thursday at seven or Friday at half past six. Which suits you?' },
-  { who: 'caller', text: 'Thursday, please.', done: [0, 1] },
-  { who: 'ai', text: 'Thursday at seven, you’re booked in. Goodbye.', done: [2] }
- ];
- const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
- const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
- const alive = () => demo.isConnected;
-
- const addLine = who => {
-  const line = document.createElement('p');
-  line.className = `cap cap-${who}`;
-  const label = document.createElement('span');
-  label.className = 'cap-who';
-  label.textContent = labels[who];
-  const text = document.createElement('span');
-  text.className = 'cap-text';
-  line.append(label, text);
-  captions.append(line);
-  return text;
+ </div>
+</section>`;
+function initProjectsCarousel() {
+ const root = document.getElementById('proj-carousel');
+ if (!root || root.dataset.ready) return;
+ root.dataset.ready = '1';
+ const viewport = document.getElementById('proj-viewport');
+ root.querySelectorAll('[data-h]').forEach(e => { e.style.setProperty('--h', e.dataset.h + '%'); e.style.setProperty('--i', e.dataset.i); });
+ root.querySelectorAll('[data-c]').forEach(e => e.style.setProperty('--c', e.dataset.c));
+ root.querySelectorAll('[data-wd]').forEach(e => { e.style.animationDelay = e.dataset.wd + 's'; });
+ const track = document.getElementById('proj-track');
+ const slides = [...track.querySelectorAll('.proj-slide')];
+ const tabs = [...root.querySelectorAll('.proj-tab')];
+ const count = root.querySelector('.proj-count strong');
+ const pauseBtn = document.getElementById('proj-pause');
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ADVANCE_MS = 16000, REPLAY_MS = 12000;
+ const lastD = slides.map(() => 0);
+ let index = 0, timer = null, replay = null, userPaused = reduce, hovering = false, focused = false, visible = false;
+ const demoOf = (i) => slides[i].querySelector('.proj-demo');
+ const crmTabs = [...root.querySelectorAll('.pd-tab')];
+ const setView = (n) => crmTabs.forEach((t, i) => {
+  const on = i === n;
+  t.classList.toggle('is-on', on);
+  t.setAttribute('aria-selected', on ? 'true' : 'false');
+  t.tabIndex = on ? 0 : -1;
+  document.getElementById('crm-view-' + i).hidden = !on;
+ });
+ const stopDemos = () => slides.forEach((s, i) => demoOf(i).classList.remove('is-playing'));
+ const playDemo = () => {
+  stopDemos();
+  clearInterval(replay);
+  if (reduce || !visible) return;
+  const d = demoOf(index);
+  void d.offsetWidth;
+  d.classList.add('is-playing');
+  replay = setInterval(() => { d.classList.remove('is-playing'); void d.offsetWidth; d.classList.add('is-playing'); }, REPLAY_MS);
  };
- const reset = () => {
-  captions.textContent = '';
-  items.forEach(li => li.classList.remove('is-working', 'is-done'));
-  timer.textContent = '00:00';
-  panel.classList.remove('is-live');
- };
- const typeLine = async (who, message) => {
-  const out = addLine(who);
-  out.classList.add('is-typing');
-  for (let i = 1; i <= message.length; i++) {
-   out.textContent = message.slice(0, i);
-   await sleep(who === 'caller' ? 26 : 18);
-   if (!alive()) return false;
-  }
-  out.classList.remove('is-typing');
-  return true;
- };
- const completeItem = async index => {
-  const li = items[index];
-  if (!li) return true;
-  li.classList.add('is-working');
-  await sleep(850);
-  if (!alive()) return false;
-  li.classList.replace('is-working', 'is-done');
-  return true;
- };
- const playCall = async () => {
-  reset();
-  panel.classList.add('is-live');
-  let seconds = 0;
-  const clock = setInterval(() => { seconds += 1; timer.textContent = fmt(seconds); }, 1000);
-  try {
-   await sleep(500);
-   for (const line of script) {
-    if (!(await typeLine(line.who, line.text))) return false;
-    for (const index of line.done || []) {
-     if (!(await completeItem(index))) return false;
-    }
-    await sleep(450);
-   }
-   panel.classList.remove('is-live');
-   await sleep(4500);
-   return alive();
-  } finally {
-   clearInterval(clock);
-  }
- };
-
- if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  captions.textContent = '';
-  script.forEach(line => {
-   const out = addLine(line.who);
-   out.textContent = line.text;
+ const DROP = 40, FOOT = 110;
+ const fitHeight = () => { viewport.style.height = (slides[index].offsetHeight + DROP + FOOT) + 'px'; };
+ const go = (next) => {
+  index = (next + slides.length) % slides.length;
+  const n = slides.length;
+  slides.forEach((s, i) => {
+   let d = (((i - index) % n) + n) % n;
+   if (d > n / 2) d -= n;
+   if (Math.abs(d) === n / 2) d = lastD[i] < 0 ? -d : d;
+   lastD[i] = d;
+   const back = Math.abs(d) > 1;
+   s.style.setProperty('--d', String(back ? Math.sign(d) : d));
+   s.style.setProperty('--ad', back ? '1' : String(Math.abs(d)));
+   s.classList.toggle('is-active', i === index);
+   s.classList.toggle('is-back', back);
+   s.classList.toggle('is-right', d > 0);
+   s.classList.toggle('is-left', d < 0);
+   s.inert = i !== index;
   });
-  timer.textContent = '00:41';
-  items.forEach(li => li.classList.add('is-done'));
-  return;
- }
- (async () => { while (await playCall()) { /* loop the example call */ } })();
-}
-
-function setupCaseChat() {
- const chat = $('.case-chat .chat-screen');
- if (!chat || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
- const bubbles = [...chat.querySelectorAll('.bubble')];
- const typing = document.createElement('p');
- typing.className = 'bubble in typing';
- typing.innerHTML = '<i></i><i></i><i></i>';
- const wait = ms => new Promise(r => setTimeout(r, ms));
- let started = false;
- const play = async () => {
-  for (;;) {
-   bubbles.forEach(b => b.classList.remove('is-shown'));
-   await wait(900);
-   for (const b of bubbles) {
-    if (b.classList.contains('in')) {
-     chat.insertBefore(typing, b);
-     await wait(1300);
-     typing.remove();
-    } else {
-     await wait(900);
-    }
-    b.classList.add('is-shown');
-    await wait(700);
-   }
-   await wait(6000);
-  }
+  tabs.forEach((t, i) => { t.classList.toggle('is-active', i === index); if (i === index) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+  count.textContent = String(index + 1).padStart(2, '0');
+  setView(0);
+  fitHeight();
+  playDemo();
  };
- chat.classList.add('chat-anim');
- bubbles.forEach(b => b.classList.remove('is-shown'));
- const start = () => { if (!started) { started = true; play(); } };
- if (!('IntersectionObserver' in window)) { start(); return; }
- const observer = new IntersectionObserver(entries => {
-  if (!entries.some(e => e.isIntersecting)) return;
-  observer.disconnect();
-  start();
- }, { threshold: 0.4 });
- observer.observe(chat);
-}
-
-function setupHomeInteractive() {
- const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
- const weekBox = $('#week-playback');
- if (weekBox) {
-  let weekTimer = null;
-  const selectWeek = key => {
-   const data = weekPlaybackData[key];
-   if (!data) return;
-   weekBox.querySelectorAll('.play-step').forEach(b => b.setAttribute('aria-selected', String(b.dataset.week === key)));
-   $('#week-phone').innerHTML = data.phone;
-   $('#week-title').textContent = data.title;
-   $('#week-trace').innerHTML = data.trace.map(([t, txt]) => `<li><time>${t}</time><span>${txt}</span></li>`).join('');
-  };
-  weekBox.querySelectorAll('.play-step').forEach(btn => btn.addEventListener('click', () => {
-   clearInterval(weekTimer);
-   selectWeek(btn.dataset.week);
-  }));
-  $('#week-replay')?.addEventListener('click', () => {
-   clearInterval(weekTimer);
-   const keys = ['tue', 'wed', 'fri'];
-   let idx = 0;
-   selectWeek(keys[0]);
-   if (reduceMotion) return;
-   weekTimer = setInterval(() => {
-    idx++;
-    if (idx >= keys.length) { clearInterval(weekTimer); return; }
-    selectWeek(keys[idx]);
-   }, 1600);
-  });
- }
-
- $('#home-faqs')?.querySelectorAll('.faq-q').forEach(btn => {
-  btn.addEventListener('click', () => {
-   const expanded = btn.getAttribute('aria-expanded') === 'true';
-   btn.setAttribute('aria-expanded', String(!expanded));
-   const panel = document.getElementById(btn.getAttribute('aria-controls'));
-   if (panel) panel.hidden = expanded;
+ const sync = () => {
+  clearInterval(timer);
+  if (!userPaused && !hovering && !focused && visible) timer = setInterval(() => go(index + 1), ADVANCE_MS);
+ };
+ document.getElementById('proj-prev').addEventListener('click', () => { go(index - 1); sync(); });
+ document.getElementById('proj-next').addEventListener('click', () => { go(index + 1); sync(); });
+ tabs.forEach((t, i) => t.addEventListener('click', () => { go(i); sync(); }));
+ pauseBtn.addEventListener('click', () => {
+  userPaused = !userPaused;
+  pauseBtn.textContent = userPaused ? 'Play' : 'Pause';
+  pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+  sync();
+ });
+ crmTabs.forEach((t, i) => {
+  t.addEventListener('click', () => { setView(i); if (i === 0) playDemo(); });
+  t.addEventListener('keydown', (e) => {
+   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+   e.stopPropagation();
+   e.preventDefault();
+   const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + crmTabs.length) % crmTabs.length;
+   setView(n);
+   crmTabs[n].focus();
+   if (n === 0) playDemo();
   });
  });
+ root.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { go(index + 1); sync(); }
+  if (e.key === 'ArrowLeft') { go(index - 1); sync(); }
+ });
+ let startX = null;
+ root.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+ root.addEventListener('pointerup', (e) => {
+  if (startX === null) return;
+  const dx = e.clientX - startX; startX = null;
+  if (Math.abs(dx) > 60) { go(index + (dx < 0 ? 1 : -1)); sync(); }
+ });
+ root.addEventListener('pointercancel', () => { startX = null; });
+ root.querySelector('.proj-hit-prev').addEventListener('click', () => { go(index - 1); sync(); });
+ root.querySelector('.proj-hit-next').addEventListener('click', () => { go(index + 1); sync(); });
+ if (!reduce) {
+  root.addEventListener('pointermove', (e) => {
+   if (e.pointerType === 'touch') return;
+   const r = root.getBoundingClientRect();
+   const x = (e.clientX - r.left) / r.width - 0.5;
+   const y = (e.clientY - r.top) / r.height - 0.5;
+   track.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg');
+   track.style.setProperty('--rx', (-y * 2.5).toFixed(2) + 'deg');
+  });
+  root.addEventListener('pointerleave', () => { track.style.setProperty('--ry', '0deg'); track.style.setProperty('--rx', '0deg'); });
+ }
+ root.addEventListener('mouseenter', () => { hovering = true; sync(); });
+ root.addEventListener('mouseleave', () => { hovering = false; sync(); });
+ root.addEventListener('focusin', () => { focused = true; sync(); });
+ root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) { focused = false; sync(); } });
+ if ('IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+   const now = entries.some(en => en.isIntersecting);
+   if (now === visible) return;
+   visible = now;
+   playDemo();
+   sync();
+  }, { threshold: 0.35 }).observe(viewport);
+ } else {
+  visible = true;
+ }
+ window.addEventListener('load', fitHeight);
+ go(0);
+ sync();
+}
+const pigeon = () => `<div class="pigeon"><svg class="pigeon-svg" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><g class="pg-wing pg-wing-far"><path d="M52 30C46 13 54 -1 76 1C72 11 72 21 72 31Z"/></g><path class="pg-tail" d="M34 31L8 27L6 37L35 38Z"/><path class="pg-body" d="M30 33C38 25 58 24 74 26C82 27 87 30 87 33C87 40 74 44 58 44C44 44 34 40 30 33Z"/><circle class="pg-body" cx="89" cy="29" r="7"/><path class="pg-beak" d="M95 27.5L103 30L95 32Z"/><g class="pg-wing pg-wing-near"><path d="M48 30C41 11 50 -3 77 0C73 11 73 22 73 31Z"/></g></svg></div>`;
+const flock = (cls, n) => `<div class="flock ${cls}">${Array.from({ length: n }, pigeon).join('')}</div>`;
+
+/* Scene effects: rain (01), pigeons (02), chimney smoke (03) */
+/* Chimney pot tops in photo pixels (1280x720), left terrace then right. */
+const CHIMNEYS = [[91,170],[247,232],[317,307],[361,277],[447,311],[510,342],[1013,272],[1046,224],[1105,168]].map(([x, y]) => [x / 1280, y / 720]);
+function initSceneEffects() {
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const scenes = [...document.querySelectorAll('.services-scene, .poc-scene-right, .poc-scene-split')];
+ if (!scenes.length || scenes[0].dataset.fx) return;
+ scenes.forEach(s => { s.dataset.fx = '1'; s.classList.add('fx-scene'); });
+ if (reduce) return;
+ // 02: the agent figures are cut out of the photo. Once they come into view they
+ // wipe in from the top down; scrolling back up past them wipes them out again.
+ const figScene = document.querySelector('.poc-scene-right');
+ const figs = figScene && figScene.querySelector('.poc-figures');
+ if (figs) {
+  let queued = false, shown = false;
+  const HIDDEN = '56%', SHOWN = '94%';
+  figs.style.setProperty('--edge', HIDDEN);
+  const wipe = () => {
+   queued = false;
+   const r = figScene.getBoundingClientRect();
+   const vh = window.innerHeight || 800;
+   const figTop = r.top + r.height * 0.575;
+   if (!shown && figTop < vh * 0.82) { shown = true; figs.style.setProperty('--edge', SHOWN); }
+   else if (shown && figTop > vh * 0.98) { shown = false; figs.style.setProperty('--edge', HIDDEN); }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(wipe); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  wipe();
+ }
+
+ // Pause every effect while its scene is off screen.
+ const io = new IntersectionObserver(entries => entries.forEach(e => {
+  e.target.classList.toggle('fx-on', e.isIntersecting);
+  e.target.dispatchEvent(new CustomEvent('fx-visibility', { detail: e.isIntersecting }));
+ }), { threshold: 0.05 });
+ scenes.forEach(s => io.observe(s));
+
+ // 01: rain, drawn on a canvas in front of the whole scene.
+ const rainScene = document.querySelector('.services-scene');
+ const canvas = rainScene && rainScene.querySelector('.rain-canvas');
+ if (canvas) {
+  const ctx = canvas.getContext('2d');
+  let W = 1920, H = 1071, raf = 0, last = 0, on = false;
+  const far = [], near = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const seed = (d, layer) => {
+   d.x = rand(-200, W + 200); d.y = rand(-H, H);
+   d.v = layer ? rand(1450, 1900) : rand(850, 1150);
+   d.l = layer ? rand(30, 52) : rand(12, 24);
+  };
+  const fill = (list, n, layer) => {
+   while (list.length < n) { const d = {}; seed(d, layer); list.push(d); }
+   list.length = n;
+  };
+  const LEAN = 0.2;
+  const resize = () => {
+   W = rainScene.offsetWidth || 1920; H = rainScene.offsetHeight || 1071;
+   const wrap = document.querySelector('.home-stage-wrap');
+   const stageScale = wrap ? wrap.clientWidth / 1920 : 1;
+   const k = Math.max(0.6, Math.min(2, (window.devicePixelRatio || 1) * stageScale));
+   canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
+   ctx.setTransform(k, 0, 0, k, 0, 0);
+   fill(far, Math.round(W * H / 6500), 0);
+   fill(near, Math.round(W * H / 30000), 1);
+  };
+  const draw = (list, style, width) => {
+   ctx.strokeStyle = style; ctx.lineWidth = width; ctx.beginPath();
+   for (const d of list) { ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + d.l * LEAN, d.y + d.l); }
+   ctx.stroke();
+  };
+  const step = (t) => {
+   raf = on ? requestAnimationFrame(step) : 0;
+   const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+   ctx.clearRect(0, 0, W, H);
+   for (const list of [far, near]) for (const d of list) {
+    d.y += d.v * dt; d.x += d.v * LEAN * dt;
+    if (d.y - d.l > H) { d.y = -d.l - rand(0, 80); d.x = rand(-200, W + 200); }
+   }
+   draw(far, 'rgba(190,210,245,.2)', 1);
+   draw(near, 'rgba(215,228,255,.36)', 1.6);
+  };
+  rainScene.addEventListener('fx-visibility', e => {
+   on = e.detail;
+   if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+  });
+  resize();
+  new ResizeObserver(resize).observe(rainScene);
+  window.addEventListener('resize', resize);
+ }
+
+ // 03: smoke from the chimneys, placed using the photo's own geometry.
+ const smokeLayer = document.querySelector('.smoke-layer');
+ const smokePhoto = document.querySelector('.poc-scene-photo-west');
+ if (smokeLayer && smokePhoto) {
+  const emitters = CHIMNEYS.map(() => {
+   const e = document.createElement('span');
+   e.className = 'smoke';
+   for (let i = 0; i < 10; i++) {
+    const p = document.createElement('i');
+    p.style.animationDelay = (-i * 0.66).toFixed(2) + 's';
+    e.appendChild(p);
+   }
+   smokeLayer.appendChild(e);
+   return e;
+  });
+  const place = () => {
+   const bg = smokePhoto.parentElement;
+   const bw = smokePhoto.offsetWidth, bh = smokePhoto.offsetHeight;
+   const offX = bg.offsetLeft, offY = bg.offsetTop;
+   const iw = smokePhoto.naturalWidth || 1280, ih = smokePhoto.naturalHeight || 720;
+   const s = Math.max(bw / iw, bh / ih), dw = iw * s, dh = ih * s;
+   const [px, py] = getComputedStyle(smokePhoto).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+   CHIMNEYS.forEach(([nx, ny], i) => {
+    const x = (bw - dw) * px + nx * dw, y = (bh - dh) * py + ny * dh;
+    const sx = offX + x, sy = offY + y;
+    const e = emitters[i];
+    e.style.setProperty('left', sx.toFixed(1) + 'px');
+    e.style.setProperty('top', sy.toFixed(1) + 'px');
+    e.style.setProperty('--k', (s / 1.9).toFixed(2));
+    e.hidden = x < 20 || x > bw - 20;
+   });
+  };
+  if (!smokePhoto.complete) smokePhoto.addEventListener('load', place, { once: true });
+  place();
+  new ResizeObserver(place).observe(smokePhoto);
+ }
+}
+
+const illustrativeList = [
+ {title: 'AI Receptionist for a Property Maintenance Company', text: 'A voice agent answers calls, gathers details about repair requests, books appointments and sends the team a concise summary. Staff can focus on the work that needs their attention while customer enquiries are captured even when the team is busy.'},
+ {title: 'AI Agent for Online Customer Support', text: 'An AI agent answers common questions, gathers relevant details and checks order information through the retailer’s systems. When a case needs human attention, it passes the conversation to the right team member with a summary.'},
+ {title: 'AI Agent for Preparing Sales Proposals', text: 'An AI agent asks prospective clients questions, organises their requirements and prepares a tailored proposal draft using the company’s services and pricing guidelines. A team member reviews the draft before it is sent.'},
+ {title: 'AI Agent for Booking Property Viewings', text: 'An AI agent answers questions using property listing information, asks prospective tenants or buyers about their requirements and arranges viewings based on the agency’s availability. It records each enquiry in the CRM for follow-up.'},
+ {title: 'From an Idea to an AI-Powered POC', wide: true, text: 'An entrepreneur has an idea for a tool that helps small service businesses manage customer enquiries. We build a proof of concept that uses AI to identify the requested service, capture key details and suggest the next step, giving the founder something concrete to demonstrate and test before investing in full product development.'}
+];
+const illustrativeSection = `<section class="ill-scene" id="illustrative-projects" data-stage="illustrative-projects" aria-labelledby="illustrative-projects-heading">
+ <div class="ill-bg" aria-hidden="true"><img class="ill-photo" src="/assets/illustrative-projects-london-night.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+ <div class="ill-shade" aria-hidden="true"></div>
+ <div class="ill-inner">
+  <p class="poc-kicker"><span class="poc-square" aria-hidden="true"></span>Illustrative concepts</p>
+  <h2 id="illustrative-projects-heading" class="ill-title">Illustrative AI Projects</h2>
+  <p class="ill-lead">The examples below show the kinds of solutions we can build.</p>
+  <div class="ill-grid">${illustrativeList.map(p => `<article class="ill-card${p.wide ? ' ill-card-wide' : ''}"><span class="ill-tag">Illustrative concept</span><h3>${p.title}</h3><p>${p.text}</p></article>`).join('')}</div>
+  <div class="ill-cta"><button type="button" data-open-modal="true" class="btn-primary landing-primary ill-cta-btn">Book your free consultation<span class="landing-arrow-wrap"><svg class="arrow-glide" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+ </div>
+</section>`;
+function home() {
+ const services = [
+  ['AI agents for customer service and sales', 'handle enquiries, collect information, answer common questions and pass complex requests to your team.', 'Customer service', 'sales'],
+  ['Voice AI agents', 'answer calls, book appointments and record clear summaries.', 'Voice', 'voice'],
+  ['WhatsApp and website chatbots', 'respond to customers and connect conversations with your business systems.', 'Chat', 'chat'],
+  ['AI assistants for your team', 'find information across company documents and internal knowledge.', 'Internal knowledge', 'team'],
+  ['Document processing with AI', 'extract and organise information from forms, invoices, orders and other documents.', 'Documents', 'docs'],
+  ['Social media systems and bots', 'automate selected tasks across social platforms.', 'Social', 'social'],
+  ['AI integration and training', 'identify useful applications and help your team put them to work.', 'Training', 'train']
+ ];
+ return `<div class="home-stage-wrap"><div id="top" class="landing-shell" data-home-stage>
+  <canvas id="automation-canvas" class="landing-canvas" aria-hidden="true"></canvas>
+  <div class="landing-vignette" aria-hidden="true"></div>
+  <div class="hero-emblem-art" aria-hidden="true"><div id="hero-emblem-host"></div></div>
+  <main class="landing-main">
+   <div class="landing-grid" aria-hidden="true"><div></div><div></div><div></div></div>
+   <div class="landing-wrap">
+    <div class="landing-copy">
+     <div class="reveal delay-1 landing-kicker-wrap">
+      <span class="landing-kicker-square" aria-hidden="true"></span>
+      <span class="landing-kicker">London-based AI &amp; Automation Studio</span>
+     </div>
+     <h1 class="reveal delay-2 hero-question">Still have a large team?</h1>
+     <p class="reveal delay-3 landing-answer"><span class="hero-answer-lead">Our AI could help you do more with fewer people.</span><span class="hero-answer-body">We build AI agents, automation systems and custom software that take repetitive work off your team’s hands and help your business run more efficiently.</span></p>
+     <div class="reveal delay-4 landing-actions"><button type="button" data-open-modal="true" class="btn-primary landing-primary">Book your free consultation<span class="landing-arrow-wrap"><svg class="arrow-glide" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button type="button" id="selected-projects-link" class="landing-secondary"><span>Explore selected projects</span><span>→</span></button></div>
+     <div class="reveal delay-5 landing-meta">
+      <span class="crosshair landing-meta-crosshair landing-meta-crosshair-left" aria-hidden="true"></span>
+      <span class="crosshair landing-meta-crosshair landing-meta-crosshair-right" aria-hidden="true"></span>
+      <div class="landing-meta-row"><span class="landing-meta-label">Location:</span><span class="landing-meta-value">London &amp; Online</span></div>
+      <div class="landing-meta-divider" aria-hidden="true"></div>
+      <div class="landing-meta-row"><span class="landing-meta-label">First Consultation:</span><span class="landing-meta-value">Free</span></div>
+      <div class="landing-meta-divider" aria-hidden="true"></div>
+      <div class="landing-meta-row"><span class="landing-meta-label">Expertise:</span><span class="landing-meta-value">AI Agents, Automation &amp; Software</span></div>
+      <div class="landing-meta-divider" aria-hidden="true"></div>
+      <button type="button" id="scroll-explore-btn" class="landing-scroll-btn"><span>Scroll to explore</span><span class="landing-scroll-icon"><svg class="scroll-cue-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 3.5V12.5M8 12.5L4.5 9M8 12.5L11.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+     </div>
+    </div>
+   </div>
+  </main>
+  <section class="services-scene" id="practical-ai" data-stage="practical-ai">
+   <div class="services-scene-bg" aria-hidden="true">
+    <img class="services-scene-photo" src="/assets/services-westminster-calm.jpg" alt="" width="1024" height="576" decoding="async">
+   </div>
+   <div class="services-scene-shade" aria-hidden="true"></div>
+   <canvas class="rain-canvas" aria-hidden="true"></canvas>
+   <div class="services-scene-inner">
+    <p class="services-scene-stamp">London · 2026</p>
+    <div class="services-intro">
+     <p class="services-kicker">Services</p>
+     <h2>Practical AI for real business needs</h2>
+     <p>We design AI solutions around your business, your customers and the way your team works.</p>
+    </div>
+    <div class="services-notes">
+     ${services.map(([title, text, label, kind]) => serviceNote(title, text, label, kind)).join('')}
+    </div>
+    <div class="services-cta">
+     <p>Not sure where AI could help?</p>
+     <a class="services-cta-link" href="/book">Arrange your free consultation</a>
+    </div>
+   </div>
+  </section>
+  <div class="poc-scene poc-scene-right">
+   <div class="poc-scene-bg" aria-hidden="true"><img class="poc-scene-photo" src="/assets/poc-city-empty.jpg" alt="" width="2560" height="1440" decoding="async"><img class="poc-scene-photo poc-figures" src="/assets/poc-agents-alpha.png" alt="" width="2560" height="1440" decoding="async"><div class="birds">${flock('fl1', 7)}${flock('fl2', 5)}${flock('fl3', 3)}</div></div>
+   <div class="poc-scene-shade" aria-hidden="true"></div>
+   <section class="poc-section" id="build-poc" data-stage="build-poc">
+    <div class="poc-inner">
+     <div class="poc-head">
+      <p class="poc-kicker"><span class="poc-square" aria-hidden="true"></span>BUILD A PROOF OF CONCEPT (POC)</p>
+      <h2 class="poc-title">Proof Of Concept</h2>
+      <p class="poc-lead">Have an idea? Let’s build a POC to show that it can work. Turn your idea into something people can see, try and evaluate before committing to full-scale development.</p>
+     </div>
+     <div class="poc-body">
+      <ul class="poc-list">
+       <li><span><strong>Interactive prototypes:</strong> show how a product could look and feel.</span></li>
+       <li><span><strong>MVP development:</strong> build an initial version to test with users or present to investors.</span></li>
+       <li><span><strong>Product development:</strong> take a validated concept through design, development and launch.</span></li>
+      </ul>
+      <p class="poc-close">From the first conversation to a working prototype, we help you work out what to build next.</p>
+      <div class="poc-cta-row">
+       <a class="poc-cta" href="/book">Discuss your idea in a free consultation <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div>
+  <div class="poc-scene poc-scene-split">
+   <div class="poc-scene-bg" aria-hidden="true"><img class="poc-scene-photo poc-scene-photo-west" src="/assets/custom-residential-chimneys-agents.jpg" alt="" width="1024" height="576" decoding="async"></div>
+   <div class="poc-scene-shade" aria-hidden="true"></div>
+   <div class="smoke-layer" aria-hidden="true"></div>
+   <section class="poc-section" id="custom-systems" data-stage="custom-systems">
+    <div class="poc-inner">
+     <div class="poc-head">
+      <p class="poc-kicker"><span class="poc-square" aria-hidden="true"></span>Custom Systems</p>
+      <h2 class="poc-title poc-title-two">Custom systems,<br>apps and automation</h2>
+      <p class="poc-lead">We build technology around your business processes and connect the tools your team already uses.</p>
+     </div>
+     <div class="poc-body">
+      <ul class="poc-list">
+       <li><span>Custom CRMs and business management systems</span></li>
+       <li><span>Web and mobile applications</span></li>
+       <li><span>Business process automation</span></li>
+       <li><span>Integrations between existing platforms</span></li>
+       <li><span>E-commerce and dropshipping automation</span></li>
+       <li><span>Dashboards, reports and data connections</span></li>
+       <li><span>Ongoing support, maintenance and system improvements</span></li>
+      </ul>
+     </div>
+    </div>
+   </section>
+  </div>
+ ${selectedProjectsSection}
+ ${illustrativeSection}
+ </div></div>`;
 }
 function about() {return `${topHero('ABOUT US','Creating technology for <span>smart business growth</span>','')}<section class="section container"><div class="section-heading"><p class="eyebrow blue">OUR STORY</p><h2>Making AI and automation accessible.</h2></div><div class="story"><p>Beyond Automation was established with a simple vision: to make artificial intelligence and automation accessible to small and established businesses.</p><p>With an academic background in artificial intelligence and a practical interest in emerging technologies, our founder believes that businesses should benefit from technological innovation without unnecessary complexity or expense.</p></div><div class="three-cards">${[['layers','Our approach','AI-assisted development and modern automation to create practical, tailored solutions.'],['code','Specialist support','Where projects require additional expertise, we bring in independent software professionals.'],['shield','Our philosophy','Transparent, simple and responsible innovation, keeping you in control at all times.']].map(([ic,title,text])=>`<article class="info-card">${icon(ic)}<h3>${title}</h3><p>${text}</p></article>`).join('')}</div></section><section class="section soft" id="approach"><div class="container process-layout"><div><p class="eyebrow blue">HOW WE WORK</p><h2>A clear path from<br>conversation to solution.</h2><p>We begin by understanding your needs. You can come with a specific idea or a process you would like to improve.</p></div><ol class="process-list"><li><span>Free initial consultation</span><p>Thirty minutes on the phone, with no obligation. We listen to the work you already do.</p></li><li><span>Optional assessment</span><p>We review your processes remotely or onsite and recommend where automation could help.</p></li><li><span>Proposal and development</span><p>Agree the scope and quotation, then build and test the solution together.</p></li><li><span>Implementation and support</span><p>Introduce the solution, provide guidance and discuss any ongoing support you need.</p></li></ol></div></section>${cta}`;}
 const choice = ([id,ic,name,desc]) => `<label class="service-choice"><input type="checkbox" name="services" value="${id}"><span class="choice-check">${icon('check')}</span>${icon(ic)}<strong>${name}</strong><span>${desc}</span></label>`;
@@ -518,14 +732,353 @@ const pages = {'/':home,'/services':home,'/case-study':caseStudy,'/about':about,
 const titles = {'/':'Practical AI for your business','/case-study':'Case study','/about':'About us','/contact':'Contact us','/book':'Book a free consultation','/privacy':'Privacy information','/terms':'Terms and conditions','/cookies':'Cookies and browser storage'};
 document.title = `${titles[route] || 'Page not found'} | Beyond Automation`;
 document.body.classList.toggle('is-home', route === '/');
-$('#app').innerHTML = header + `<main id="main">${(pages[route] || (()=>hero('PAGE NOT FOUND','Let’s get you back on track.','', '<a class="button" href="/">Go home</a>')))()}</main>` + footer;
+$('#app').innerHTML = header + `<main id="main">${(pages[route] || (()=>hero('PAGE NOT FOUND','Let’s get you back on track.','', '<a class="button" href="/">Go home</a>')))()}</main>` + modalUi + footer;
 $('#clear-questionnaire')?.addEventListener('click',()=>{try{sessionStorage.removeItem('beyond-questionnaire');$('#storage-status').textContent='Your saved questionnaire has been cleared.';}catch{$('#storage-status').textContent='Please clear this site’s storage in your browser settings.'}});
 drawHomeMark();
 animatePath();
-setupHomeInteractive();
-setupCallDemo();
-setupCaseChat();
-$('.menu-toggle').addEventListener('click', e=>{const button=e.currentTarget; const expanded=button.getAttribute('aria-expanded')==='true'; button.setAttribute('aria-expanded', String(!expanded)); button.setAttribute('aria-label',expanded?'Open navigation':'Close navigation'); $('#navigation').classList.toggle('open',!expanded);});
+setupGuidedScroll();
+setupHeroIn();
+const HOME_STAGE_WIDTH = 1920;
+function fitHomeStage() {
+ const stage = document.querySelector('[data-home-stage]');
+ const wrap = stage?.parentElement;
+ if (!stage || !wrap || !document.body.classList.contains('is-home')) return;
+ const scale = wrap.clientWidth / HOME_STAGE_WIDTH;
+ stage.style.transform = `scale(${scale})`;
+ const rawH = Math.max(stage.scrollHeight, stage.offsetHeight, 1);
+ wrap.style.height = `${Math.ceil(rawH * scale)}px`;
+ const photo = stage.querySelector('.services-scene-photo');
+ if (photo && !photo.dataset.fitBound) {
+  photo.dataset.fitBound = '1';
+  if (!photo.complete) photo.addEventListener('load', fitHomeStage, { once: true });
+ }
+}
+window.fitHomeStage = fitHomeStage;
+setupSiteChrome();
+initProjectsCarousel();
+initSceneEffects();
+fitHomeStage();
+requestAnimationFrame(() => fitHomeStage());
+window.addEventListener('resize', () => { fitHomeStage(); });
+
+function setupGuidedScroll() {
+ const stages = [...document.querySelectorAll('[data-stage]')];
+ const moments = [...document.querySelectorAll('[data-moment]')];
+ const rails = [...document.querySelectorAll('[data-rail]')];
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if (reduce || !('IntersectionObserver' in window)) {
+  moments.forEach(node => node.classList.add('is-in'));
+  return;
+ }
+ const momentObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+   entry.target.classList.toggle('is-in', entry.isIntersecting || entry.intersectionRatio > 0.35);
+   if (entry.isIntersecting) entry.target.classList.add('is-seen');
+  }
+ }, { threshold: [0.2, 0.45, 0.7], rootMargin: '-12% 0px -18% 0px' });
+ moments.forEach(node => momentObserver.observe(node));
+ const stageObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+   if (!entry.isIntersecting) continue;
+   const id = entry.target.getAttribute('data-stage') || entry.target.id;
+   rails.forEach(rail => rail.classList.toggle('is-active', rail.getAttribute('data-rail') === id));
+  }
+ }, { threshold: 0.2, rootMargin: '-25% 0px -40% 0px' });
+ stages.forEach(node => stageObserver.observe(node));
+}
+function setupHeroIn() {
+ const nodes = [...document.querySelectorAll('[data-hero-in]')];
+ if (!nodes.length) return;
+ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  nodes.forEach(node => node.classList.add('is-in'));
+  return;
+ }
+ requestAnimationFrame(() => nodes.forEach((node, i) => {
+  node.style.transitionDelay = `${180 + i * 140}ms`;
+  node.classList.add('is-in');
+ }));
+}
+function setupSiteChrome() {
+ const emblemHost = document.getElementById('header-emblem-host');
+ const canvas = document.getElementById('automation-canvas');
+ const ctx = canvas ? canvas.getContext('2d') : null;
+
+ function buildSkeletonGearPaths(cfg, cx, cy) {
+  const { teeth, rRoot, rPitch, rOuter, rRimInner, rHubOuter, rHubInner, spokes, spokeHalfAngleDeg } = cfg;
+  const step = (Math.PI * 2) / teeth;
+  const pts = [];
+  for (let i = 0; i < teeth; i++) {
+   const base = i * step;
+   const aRootL = base - step * 0.27;
+   const aPitchL = base - step * 0.20;
+   const aTipL = base - step * 0.125;
+   const aTipR = base + step * 0.125;
+   const aPitchR = base + step * 0.20;
+   const aRootR = base + step * 0.27;
+   pts.push([cx + Math.cos(aRootL) * rRoot, cy + Math.sin(aRootL) * rRoot]);
+   pts.push([cx + Math.cos(aPitchL) * rPitch, cy + Math.sin(aPitchL) * rPitch]);
+   pts.push([cx + Math.cos(aTipL) * rOuter, cy + Math.sin(aTipL) * rOuter]);
+   pts.push([cx + Math.cos(aTipR) * rOuter, cy + Math.sin(aTipR) * rOuter]);
+   pts.push([cx + Math.cos(aPitchR) * rPitch, cy + Math.sin(aPitchR) * rPitch]);
+   pts.push([cx + Math.cos(aRootR) * rRoot, cy + Math.sin(aRootR) * rRoot]);
+  }
+  let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+  for (let i = 1; i < pts.length; i++) d += ` L ${pts[i][0].toFixed(2)} ${pts[i][1].toFixed(2)}`;
+  d += ' Z';
+  const sectorStep = (Math.PI * 2) / spokes;
+  const spokeHalfRad = (spokeHalfAngleDeg * Math.PI) / 180;
+  const hubHalfRad = spokeHalfRad * 1.45;
+  for (let s = 0; s < spokes; s++) {
+   const startA = s * sectorStep, endA = (s + 1) * sectorStep;
+   const outerA1 = startA + spokeHalfRad, outerA2 = endA - spokeHalfRad;
+   const innerA1 = startA + hubHalfRad, innerA2 = endA - hubHalfRad;
+   if (outerA2 > outerA1 && innerA2 > innerA1) {
+    const ox1 = (cx + Math.cos(outerA1) * rRimInner).toFixed(2), oy1 = (cy + Math.sin(outerA1) * rRimInner).toFixed(2);
+    const ox2 = (cx + Math.cos(outerA2) * rRimInner).toFixed(2), oy2 = (cy + Math.sin(outerA2) * rRimInner).toFixed(2);
+    const ix2 = (cx + Math.cos(innerA2) * rHubOuter).toFixed(2), iy2 = (cy + Math.sin(innerA2) * rHubOuter).toFixed(2);
+    const ix1 = (cx + Math.cos(innerA1) * rHubOuter).toFixed(2), iy1 = (cy + Math.sin(innerA1) * rHubOuter).toFixed(2);
+    d += ` M ${ox1} ${oy1} A ${rRimInner} ${rRimInner} 0 0 1 ${ox2} ${oy2} L ${ix2} ${iy2} A ${rHubOuter} ${rHubOuter} 0 0 0 ${ix1} ${iy1} Z`;
+   }
+  }
+  d += ` M ${(cx + rHubInner).toFixed(2)} ${cy.toFixed(2)} A ${rHubInner} ${rHubInner} 0 1 0 ${(cx - rHubInner).toFixed(2)} ${cy.toFixed(2)} A ${rHubInner} ${rHubInner} 0 1 0 ${(cx + rHubInner).toFixed(2)} ${cy.toFixed(2)} Z`;
+  const midRimR = ((rRoot + rRimInner) * 0.5).toFixed(2);
+  const bearingR = ((rHubOuter + rHubInner) * 0.52).toFixed(2);
+  return `<path d="${d}" fill="url(#hdr-brushed-silver)" fill-rule="evenodd" stroke="url(#hdr-metal-rim)" stroke-width="1.15" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${midRimR}" stroke="rgba(255,255,255,0.34)" stroke-width="0.9" fill="none"/><circle cx="${cx}" cy="${cy}" r="${bearingR}" stroke="#E5B869" stroke-opacity="0.88" stroke-width="1.1" fill="none"/><circle cx="${cx}" cy="${cy}" r="${(rHubInner * 0.56).toFixed(2)}" fill="#E5B869"/>`;
+ }
+ function computeMeshingPhase(contactDeg, z1, z2) {
+  const pitch1 = 360 / z1, pitch2 = 360 / z2;
+  const frac1 = (((contactDeg % pitch1) + pitch1) % pitch1) / pitch1;
+  const desiredContact2 = contactDeg + 180;
+  return +(desiredContact2 - (0.5 - frac1) * pitch2).toFixed(2);
+ }
+ function buildDialTicks(cx, cy, rInner, rMinor, rMajor, count) {
+  let minor = '', major = '';
+  for (let i = 0; i < count; i++) {
+   const a = i / count * Math.PI * 2, cos = Math.cos(a), sin = Math.sin(a), isMajor = i % 6 === 0, rOut = isMajor ? rMajor : rMinor;
+   const x1 = (cx + cos * rInner).toFixed(2), y1 = (cy + sin * rInner).toFixed(2), x2 = (cx + cos * rOut).toFixed(2), y2 = (cy + sin * rOut).toFixed(2);
+   if (isMajor) major += `M ${x1} ${y1} L ${x2} ${y2} `; else minor += `M ${x1} ${y1} L ${x2} ${y2} `;
+  }
+  return { minor, major };
+ }
+ const DIAL_CX = 110, DIAL_CY = 118;
+ const masterCfg = { teeth: 16, rRoot: 22.4, rPitch: 26.0, rOuter: 29.2, rRimInner: 17.8, rHubOuter: 9.0, rHubInner: 4.5, spokes: 5, spokeHalfAngleDeg: 6.4 };
+ const pinionCfg = { teeth: 10, rRoot: 12.8, rPitch: 16.25, rOuter: 19.2, rRimInner: 9.6, rHubOuter: 5.5, rHubInner: 2.6, spokes: 4, spokeHalfAngleDeg: 8.2 };
+ const g1 = { x: 97.5, y: DIAL_CY };
+ const centerDist = 42.9, radUp = -41 * Math.PI / 180, radDown = 41 * Math.PI / 180;
+ const g2 = { x: +(g1.x + Math.cos(radUp) * centerDist).toFixed(2), y: +(g1.y + Math.sin(radUp) * centerDist).toFixed(2) };
+ const g3 = { x: +(g1.x + Math.cos(radDown) * centerDist).toFixed(2), y: +(g1.y + Math.sin(radDown) * centerDist).toFixed(2) };
+ const phaseG2 = computeMeshingPhase(-41, 16, 10), phaseG3 = computeMeshingPhase(41, 16, 10);
+ const ticks = buildDialTicks(DIAL_CX, DIAL_CY, 64.5, 67.2, 70.0, 72);
+ let gearMasterEl = null, gearUpperEl = null, gearLowerEl = null, arcOuterEl = null, arcInnerEl = null;
+ if (emblemHost) {
+  emblemHost.innerHTML = `<svg width="74" height="68" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="header-emblem-svg" role="img" aria-label="Beyond Automation animated emblem"><defs><linearGradient id="hdr-brushed-silver" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#D4D4D8"/><stop offset="72%" stop-color="#8A8A96"/><stop offset="100%" stop-color="#C4C4CC"/></linearGradient><linearGradient id="hdr-metal-rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.45"/><stop offset="100%" stop-color="#F4F4F5" stop-opacity="0.75"/></linearGradient><linearGradient id="hdr-knockout-band" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#09090D" stop-opacity="0.11"/><stop offset="10%" stop-color="#09090D" stop-opacity="0.7"/><stop offset="90%" stop-color="#09090D" stop-opacity="0.7"/><stop offset="100%" stop-color="#09090D" stop-opacity="0.11"/></linearGradient><path id="hdr-beyond-arc" d="M 38 72 A 84 84 0 0 1 182 72"/></defs><g id="hdr-arc-outer"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="74.5" stroke="#D4D4D8" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="36 12 10 10 48 16" stroke-linecap="round"/></g><path d="${ticks.minor}" stroke="#A1A1AA" stroke-opacity="0.42" stroke-width="1" stroke-linecap="round"/><path d="${ticks.major}" stroke="#F4F4F5" stroke-opacity="0.78" stroke-width="1.35" stroke-linecap="round"/><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="64" stroke="#F4F4F5" stroke-opacity="0.82" stroke-width="1.45"/><g id="hdr-arc-inner"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="58.5" stroke="#E5B869" stroke-opacity="0.58" stroke-width="1.2" stroke-dasharray="24 10 6 8 34 14" stroke-linecap="round"/></g><circle cx="${DIAL_CX}" cy="${DIAL_CY - 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX}" cy="${DIAL_CY + 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX - 64}" cy="${DIAL_CY}" r="2.0" fill="#E5B869"/><circle cx="${DIAL_CX + 64}" cy="${DIAL_CY}" r="2.0" fill="#E5B869"/><g id="hdr-gear-master">${buildSkeletonGearPaths(masterCfg, g1.x, g1.y)}</g><g id="hdr-gear-upper">${buildSkeletonGearPaths(pinionCfg, g2.x, g2.y)}</g><g id="hdr-gear-lower">${buildSkeletonGearPaths(pinionCfg, g3.x, g3.y)}</g><rect x="14" y="${DIAL_CY - 15.5}" width="192" height="31" rx="4" fill="url(#hdr-knockout-band)"/><line x1="28" y1="${DIAL_CY - 15.5}" x2="192" y2="${DIAL_CY - 15.5}" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/><line x1="28" y1="${DIAL_CY + 15.5}" x2="192" y2="${DIAL_CY + 15.5}" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/><text x="${DIAL_CX}" y="${DIAL_CY + 0.8}" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="22.5" letter-spacing="0.06em">AUTOMATION</text><text fill="#E5B869" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="23.5" letter-spacing="0.26em"><textPath href="#hdr-beyond-arc" startOffset="50%" text-anchor="middle">BEYOND</textPath></text></svg>`;
+  gearMasterEl = document.getElementById('hdr-gear-master');
+  gearUpperEl = document.getElementById('hdr-gear-upper');
+  gearLowerEl = document.getElementById('hdr-gear-lower');
+  arcOuterEl = document.getElementById('hdr-arc-outer');
+  arcInnerEl = document.getElementById('hdr-arc-inner');
+ }
+ let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+ const pointer = { targetX: 0.72, targetY: 0.36, x: 0.72, y: 0.36 };
+ const silkPlanes = [{ yAnchor: 0.24, amp: 0.085, freq: 2.1, speed: 0.42, phase: 0.0, thickness: 0.20, fillTop: 'rgba(180, 184, 196, 0.075)', fillBottom: 'rgba(24, 26, 34, 0.01)', rimColor: 'rgba(229, 184, 105, 0.28)', rimWidth: 1.2 }, { yAnchor: 0.38, amp: 0.095, freq: 1.85, speed: -0.34, phase: 1.7, thickness: 0.24, fillTop: 'rgba(148, 152, 168, 0.065)', fillBottom: 'rgba(14, 15, 22, 0.01)', rimColor: 'rgba(212, 212, 216, 0.22)', rimWidth: 1.0 }, { yAnchor: 0.54, amp: 0.08, freq: 2.35, speed: 0.38, phase: 3.1, thickness: 0.22, fillTop: 'rgba(229, 184, 105, 0.055)', fillBottom: 'rgba(12, 13, 18, 0.01)', rimColor: 'rgba(229, 184, 105, 0.32)', rimWidth: 1.15 }];
+ const CONTOUR_COUNT = 22, SEGMENTS = 72;
+ const contours = Array.from({ length: CONTOUR_COUNT }, (_, i) => {
+  const norm = i / (CONTOUR_COUNT - 1), isGoldAccent = i % 5 === 2;
+  return { norm, baseYFrac: 0.18 + norm * 0.54, phase: norm * Math.PI * 2.4, speed: 0.48 + i % 4 * 0.09, isGoldAccent, alpha: isGoldAccent ? 0.22 + Math.sin(norm * Math.PI) * 0.18 : 0.08 + Math.sin(norm * Math.PI) * 0.16, lineWidth: isGoldAccent ? 1.15 : 0.85 };
+ });
+ function resizeCanvas() {
+  if (!canvas || !ctx) return;
+  width = Math.max(canvas.clientWidth || 1920, 1); height = Math.max(canvas.clientHeight || 1080, 1); dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ }
+ function evalContourPoint(contour, u, time, mx, my) {
+  const x = width * (0.24 + u * 0.84);
+  const slopeLift = -u * height * 0.11;
+  const harmonic1 = Math.sin(u * 4.4 - time * contour.speed + contour.phase);
+  const harmonic2 = Math.cos(u * 2.6 + time * 0.32 - contour.norm * 3.1);
+  const crestEnvelope = Math.sin(u * Math.PI);
+  const waveY = (harmonic1 * height * 0.048 + harmonic2 * height * 0.032) * (0.45 + crestEnvelope * 0.75);
+  const y = height * contour.baseYFrac + slopeLift + waveY + my * (0.25 + contour.norm * 0.55) + mx * 0.12 * (contour.norm - 0.5);
+  return { x: x + mx * (0.15 + u * 0.45), y };
+ }
+ let startTime = performance.now();
+ function masterAnimationLoop(now) {
+  const elapsedSec = (now - startTime) * 0.001;
+  const aMaster = elapsedSec * 54 % 360, aPinion = elapsedSec * -86.4 % 360, aOuterArc = elapsedSec * 24 % 360, aInnerArc = elapsedSec * -16 % 360;
+  if (gearMasterEl) gearMasterEl.setAttribute('transform', `rotate(${aMaster.toFixed(2)}, ${g1.x}, ${g1.y})`);
+  if (gearUpperEl) gearUpperEl.setAttribute('transform', `rotate(${(phaseG2 + aPinion).toFixed(2)}, ${g2.x}, ${g2.y})`);
+  if (gearLowerEl) gearLowerEl.setAttribute('transform', `rotate(${(phaseG3 + aPinion).toFixed(2)}, ${g3.x}, ${g3.y})`);
+  if (arcOuterEl) arcOuterEl.setAttribute('transform', `rotate(${aOuterArc.toFixed(2)}, ${DIAL_CX}, ${DIAL_CY})`);
+  if (arcInnerEl) arcInnerEl.setAttribute('transform', `rotate(${aInnerArc.toFixed(2)}, ${DIAL_CX}, ${DIAL_CY})`);
+  if (canvas && ctx && width > 0 && height > 0) {
+   pointer.x += (pointer.targetX - pointer.x) * 0.045;
+   pointer.y += (pointer.targetY - pointer.y) * 0.045;
+   const mx = (pointer.x - 0.5) * 64, my = (pointer.y - 0.5) * 48;
+   ctx.fillStyle = '#050507'; ctx.fillRect(0, 0, width, height);
+   const glowX = width * 0.76 + mx * 0.6, glowY = height * 0.36 + my * 0.5, glowR = Math.max(width, height) * 0.52;
+   const ambientGrad = ctx.createRadialGradient(glowX, glowY, 12, glowX, glowY, glowR);
+   ambientGrad.addColorStop(0, 'rgba(229, 184, 105, 0.095)'); ambientGrad.addColorStop(0.45, 'rgba(160, 166, 182, 0.055)'); ambientGrad.addColorStop(1, 'rgba(5, 5, 7, 0)');
+   ctx.fillStyle = ambientGrad; ctx.fillRect(0, 0, width, height);
+   for (const plane of silkPlanes) {
+    const topPts = [], botPts = [];
+    for (let j = 0; j <= SEGMENTS; j++) {
+      const u = j / SEGMENTS;
+      const x = width * (0.28 + u * 0.80) + mx * (0.2 + u * 0.4);
+      const wave = Math.sin(u * plane.freq * Math.PI - elapsedSec * plane.speed + plane.phase) * height * plane.amp + Math.cos(u * 3.1 + elapsedSec * 0.28 + plane.phase) * height * 0.025;
+      const slope = -u * height * 0.12;
+      const yTop = height * plane.yAnchor + slope + wave + my * 0.3;
+      const localThick = height * plane.thickness * (0.65 + 0.35 * Math.sin(u * Math.PI + elapsedSec * 0.3));
+      topPts.push({ x, y: yTop }); botPts.push({ x, y: yTop + localThick });
+    }
+    ctx.beginPath(); ctx.moveTo(topPts[0].x, topPts[0].y);
+    for (let j = 1; j <= SEGMENTS; j++) ctx.lineTo(topPts[j].x, topPts[j].y);
+    for (let j = SEGMENTS; j >= 0; j--) ctx.lineTo(botPts[j].x, botPts[j].y);
+    ctx.closePath();
+    const planeGrad = ctx.createLinearGradient(width * 0.32, height * 0.16, width * 0.98, height * 0.72);
+    planeGrad.addColorStop(0, 'rgba(5, 5, 7, 0)'); planeGrad.addColorStop(0.35, plane.fillTop); planeGrad.addColorStop(0.85, plane.fillBottom); planeGrad.addColorStop(1, 'rgba(5, 5, 7, 0)');
+    ctx.fillStyle = planeGrad; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(topPts[0].x, topPts[0].y); for (let j = 1; j <= SEGMENTS; j++) ctx.lineTo(topPts[j].x, topPts[j].y);
+    const rimGrad = ctx.createLinearGradient(width * 0.28, 0, width, 0);
+    rimGrad.addColorStop(0, 'rgba(229, 184, 105, 0)'); rimGrad.addColorStop(0.32, plane.rimColor); rimGrad.addColorStop(0.85, plane.rimColor); rimGrad.addColorStop(1, 'rgba(229, 184, 105, 0)');
+    ctx.strokeStyle = rimGrad; ctx.lineWidth = plane.rimWidth; ctx.stroke();
+   }
+   for (const contour of contours) {
+    ctx.beginPath();
+    for (let j = 0; j <= SEGMENTS; j++) {
+     const u = j / SEGMENTS, pt = evalContourPoint(contour, u, elapsedSec, mx, my);
+     if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+    }
+    const rgb = contour.isGoldAccent ? '229, 184, 105' : '212, 212, 216';
+    const strokeGrad = ctx.createLinearGradient(width * 0.24, 0, width * 1.04, 0);
+    strokeGrad.addColorStop(0, `rgba(${rgb}, 0)`); strokeGrad.addColorStop(0.24, `rgba(${rgb}, ${(contour.alpha * 0.55).toFixed(3)})`); strokeGrad.addColorStop(0.64, `rgba(${rgb}, ${contour.alpha.toFixed(3)})`); strokeGrad.addColorStop(0.92, `rgba(${rgb}, ${(contour.alpha * 0.65).toFixed(3)})`); strokeGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+    ctx.strokeStyle = strokeGrad; ctx.lineWidth = contour.lineWidth; ctx.stroke();
+   }
+  }
+  requestAnimationFrame(masterAnimationLoop);
+ }
+ function updateLondonTime() {
+  try {
+   const now = new Date();
+   const timeStr = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+   const tzPart = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'short' }).formatToParts(now).find(part => part.type === 'timeZoneName');
+   const readout = `LDN ${timeStr} ${tzPart ? tzPart.value : 'GMT'}`;
+   const desktopClock = document.getElementById('london-time-desktop');
+   const mobileClock = document.getElementById('london-time-mobile');
+   if (desktopClock) desktopClock.textContent = readout;
+   if (mobileClock) mobileClock.textContent = readout;
+  } catch {}
+ }
+ const mobileToggle = document.getElementById('mobile-menu-toggle');
+ const mobileDrawer = document.getElementById('mobile-drawer');
+ const iconHamburger = document.getElementById('icon-hamburger');
+ const iconClose = document.getElementById('icon-close');
+ function closeMobileDrawer() {
+  if (!mobileDrawer || mobileDrawer.classList.contains('hidden')) return;
+  mobileDrawer.classList.add('hidden');
+  iconHamburger?.classList.remove('hidden');
+  iconClose?.classList.add('hidden');
+  mobileToggle?.setAttribute('aria-expanded', 'false');
+ }
+ if (mobileToggle && mobileDrawer) {
+  mobileToggle.addEventListener('click', () => {
+   const willOpen = mobileDrawer.classList.contains('hidden');
+   mobileDrawer.classList.toggle('hidden');
+   iconHamburger?.classList.toggle('hidden');
+   iconClose?.classList.toggle('hidden');
+   mobileToggle.setAttribute('aria-expanded', String(willOpen));
+  });
+ }
+ const toast = document.getElementById('nav-toast');
+ const toastText = document.getElementById('nav-toast-text');
+ let toastTimer = null;
+ function showToast(msg) {
+  if (!toast || !toastText) return;
+  toastText.textContent = msg;
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+ }
+ const navSections = { 'AI Solutions': 'practical-ai', 'Build a POC': 'build-poc', 'Custom Systems': 'custom-systems', 'Projects': 'selected-projects' };
+ document.querySelectorAll('[data-nav-target]').forEach(btn => btn.addEventListener('click', () => {
+  const target = btn.getAttribute('data-nav-target');
+  closeMobileDrawer();
+  const section = navSections[target] && document.getElementById(navSections[target]);
+  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else showToast(`“${target}” section will connect below in the full page`);
+ }));
+ document.getElementById('selected-projects-link')?.addEventListener('click', () => document.getElementById('selected-projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+ document.getElementById('scroll-explore-btn')?.addEventListener('click', () => showToast('Scrolls down to Practical AI Solutions in the full page'));
+ const modal = document.getElementById('consultation-modal');
+ const backdrop = document.getElementById('modal-backdrop');
+ const closeBtn = document.getElementById('modal-close-btn');
+ const doneBtn = document.getElementById('modal-done-btn');
+ const bookingForm = document.getElementById('booking-form');
+ const confirmationEl = document.getElementById('booking-confirmation');
+ const confirmationDetails = document.getElementById('confirmation-details');
+ const formatButtons = [...document.querySelectorAll('.format-choice')];
+ let chosenFormat = 'Meet in London';
+ function openModal() {
+  if (!modal) return;
+  closeMobileDrawer();
+  bookingForm?.classList.remove('hidden');
+  confirmationEl?.classList.add('hidden');
+  modal.classList.remove('hidden');
+  modal.classList.add('is-open');
+ }
+ function closeModal() {
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('is-open');
+ }
+ document.querySelectorAll('[data-open-modal="true"]').forEach(btn => btn.addEventListener('click', openModal));
+ closeBtn?.addEventListener('click', closeModal);
+ doneBtn?.addEventListener('click', closeModal);
+ backdrop?.addEventListener('click', closeModal);
+ window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+ });
+ formatButtons.forEach(btn => btn.addEventListener('click', () => {
+  chosenFormat = btn.getAttribute('data-meeting-format') || 'Meet in London';
+  formatButtons.forEach(b => b.classList.toggle('is-active', b === btn));
+ }));
+ bookingForm?.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('input-name')?.value.trim() || 'there';
+  const companyRaw = document.getElementById('input-company')?.value.trim();
+  const company = companyRaw ? ` from ${companyRaw}` : '';
+  if (confirmationDetails) confirmationDetails.textContent = `Thanks, ${name}${company}. This ${chosenFormat.toLowerCase()} consultation preview is saved on this Mac only. No email was sent and no booking was made.`;
+  bookingForm.classList.add('hidden');
+  confirmationEl?.classList.remove('hidden');
+  bookingForm.reset();
+ });
+ window.addEventListener('mousemove', e => {
+  if (canvas) {
+   const rect = canvas.getBoundingClientRect();
+   pointer.targetX = (e.clientX - rect.left) / Math.max(rect.width, 1);
+   pointer.targetY = (e.clientY - rect.top) / Math.max(rect.height, 1);
+  } else {
+   pointer.targetX = e.clientX / Math.max(window.innerWidth, 1);
+   pointer.targetY = e.clientY / Math.max(window.innerHeight, 1);
+  }
+ }, { passive: true });
+ window.addEventListener('touchmove', e => {
+  if (e.touches && e.touches[0]) {
+   if (canvas) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.targetX = (e.touches[0].clientX - rect.left) / Math.max(rect.width, 1);
+    pointer.targetY = (e.touches[0].clientY - rect.top) / Math.max(rect.height, 1);
+   } else {
+    pointer.targetX = e.touches[0].clientX / Math.max(window.innerWidth, 1);
+    pointer.targetY = e.touches[0].clientY / Math.max(window.innerHeight, 1);
+   }
+  }
+ }, { passive: true });
+ updateLondonTime();
+ setInterval(updateLondonTime, 1000);
+ window.addEventListener('resize', resizeCanvas);
+ resizeCanvas();
+ requestAnimationFrame(masterAnimationLoop);
+}
 
 function setupPhone(form) {form.querySelectorAll('[name="phonePermission"]').forEach(input=>input.addEventListener('change',()=>{const yes=$('[name="phonePermission"]:checked',form).value==='true'; $('#phone-field',form).hidden=!yes; $('[name="phone"]',form).required=yes;}));}
 function readForm(form) {const data = new FormData(form);return {...Object.fromEntries(data), services:data.getAll('services'),phonePermission:data.get('phonePermission')==='true',phone:data.get('phone') || ''};}
