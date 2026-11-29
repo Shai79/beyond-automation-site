@@ -1097,3 +1097,9 @@ body.is-home .hero-answer-body{color:#fff;opacity:1}
 /* Swipe on touch screens: the carousel follows the finger and touch pans only up and down */
 body.is-home #proj-carousel{touch-action:pan-y}
 body.is-home .proj-track.is-dragging{transition:none}
+
+/* Stop Android Chrome drawing a grey or dark box behind the logo when it is tapped */
+.site-brand,.site-brand *,.site-cta,.site-menu-toggle,body.is-home .site-cta,body.is-home .site-menu-toggle{-webkit-tap-highlight-color:transparent}
+
+/* Phones and tablets: a solid header instead of a blur over the animated hero, which can make Android flicker */
+@media(max-width:1023px){body.is-home .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#09090d}}
