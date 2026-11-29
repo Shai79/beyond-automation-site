@@ -206,7 +206,7 @@ const route = location.pathname.replace(/\/$/, '') || '/';
 if (route === '/services') location.replace('/');
 const logo = `<div id="header-emblem-host" class="header-emblem-host" aria-hidden="true"></div>`;
 const header = `<header class="site-header"><div class="site-header-inner"><span class="crosshair site-crosshair site-crosshair-left" aria-hidden="true"></span><span class="crosshair site-crosshair site-crosshair-right" aria-hidden="true"></span><a href="/" class="site-brand" aria-label="Beyond Automation home">${logo}</a><nav class="site-nav" aria-label="Primary navigation"><button type="button" data-nav-target="AI Solutions" class="nav-item">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="nav-item">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="nav-item">Custom Systems</button><button type="button" data-nav-target="Projects" class="nav-item">Projects</button></nav><div class="site-header-actions"><div class="site-clock-wrap"><span class="site-clock-dot"></span><span id="london-time-desktop" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta">Book your free consultation</button><button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="site-menu-toggle"><svg id="icon-hamburger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div><div id="mobile-drawer" class="site-mobile-drawer hidden"><div class="site-mobile-drawer-inner"><button type="button" data-nav-target="AI Solutions" class="site-mobile-link">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="site-mobile-link">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="site-mobile-link">Custom Systems</button><button type="button" data-nav-target="Projects" class="site-mobile-link">Projects</button><div class="site-mobile-meta"><div class="site-clock-wrap site-clock-wrap-mobile"><span class="site-clock-dot"></span><span id="london-time-mobile" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta site-cta-mobile">Book your free consultation</button></div></div></div></header>`;
-const modalUi = `<div id="consultation-modal" class="consult-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div id="modal-backdrop" class="consult-modal-backdrop"></div><div class="consult-modal-panel"><div class="consult-modal-hairline"></div><div class="consult-modal-head"><div><span class="consult-modal-kicker">Free Initial Consultation</span><h2 id="modal-heading">Start with a free conversation</h2><p>Tell us what’s slowing your business down or what you want to build.</p></div><button type="button" id="modal-close-btn" class="consult-modal-close" aria-label="Close consultation modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div><form id="booking-form" class="consult-form"><div><label class="consult-label">Meeting Format</label><div class="consult-format-grid"><button type="button" data-meeting-format="Meet in London" class="format-choice is-active"><span class="format-dot"></span>Meet in London</button><button type="button" data-meeting-format="Meet Online" class="format-choice"><span class="format-dot"></span>Meet Online</button></div></div><div class="consult-grid"><label><span class="consult-label">Name</span><input id="input-name" type="text" required placeholder="Alex Morgan"></label><label><span class="consult-label">Work Email</span><input id="input-email" type="email" required placeholder="alex@company.co.uk"></label></div><label><span class="consult-label">Company</span><input id="input-company" type="text" placeholder="Company or organisation name"></label><label><span class="consult-label">Project Brief</span><textarea id="input-goal" rows="3" placeholder="e.g. Voice AI agent for bookings, building a rapid POC, or custom CRM automation..."></textarea></label><div class="consult-form-row"><span class="consult-note">Preview only. No email is sent from this modal.</span><button type="submit" class="consult-submit">Save this enquiry preview<span>→</span></button></div></form><div id="booking-confirmation" class="consult-confirmation hidden"><div class="consult-confirmation-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div><span class="consult-modal-kicker">Saved On This Mac</span><h3>No enquiry was sent yet</h3><p id="confirmation-details">This preview stays local only. Use the real enquiry form when you want to send it.</p></div><button type="button" id="modal-done-btn" class="consult-done">Back to header</button></div></div></div><div id="nav-toast" class="nav-toast"><div class="nav-toast-inner"><span class="nav-toast-dot"></span><span id="nav-toast-text">Header-only preview</span></div></div>`;
+const modalUi = `<div id="consultation-modal" class="consult-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div id="modal-backdrop" class="consult-modal-backdrop"></div><div class="consult-modal-panel"><div class="consult-modal-hairline"></div><div class="consult-modal-head"><div><span class="consult-modal-kicker">Free Initial Consultation</span><h2 id="modal-heading">Start with a free conversation</h2><p>Tell us what’s slowing your business down or what you want to build.</p></div><button type="button" id="modal-close-btn" class="consult-modal-close" aria-label="Close consultation modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div><form id="booking-form" class="consult-form"><div><label class="consult-label">Meeting Format</label><div class="consult-format-grid"><button type="button" data-meeting-format="Meet in London" class="format-choice is-active"><span class="format-dot"></span>Meet in London</button><button type="button" data-meeting-format="Meet Online" class="format-choice"><span class="format-dot"></span>Meet Online</button></div></div><div class="consult-grid"><label><span class="consult-label">Name</span><input id="input-name" type="text" required placeholder="Alex Morgan"></label><label><span class="consult-label">Work Email</span><input id="input-email" type="email" required placeholder="alex@company.co.uk"></label></div><label><span class="consult-label">Company</span><input id="input-company" type="text" placeholder="Company or organisation name"></label><label><span class="consult-label">Project Brief</span><textarea id="input-goal" rows="3" placeholder="e.g. Voice AI agent for bookings, building a rapid POC, or custom CRM automation..."></textarea></label><div class="consult-form-row"><span class="consult-note">Preview only. No email is sent from this modal.</span><button type="submit" class="consult-submit">Preview this enquiry<span>→</span></button></div></form><div id="booking-confirmation" class="consult-confirmation hidden"><div class="consult-confirmation-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div><span class="consult-modal-kicker">Preview only</span><h3>Nothing has been sent</h3><p id="confirmation-details">This form does not send messages yet and no booking has been made. Please use the Contact page to get in touch.</p></div><button type="button" id="modal-done-btn" class="consult-done">Close</button></div></div></div><div id="nav-toast" class="nav-toast"><div class="nav-toast-inner"><span class="nav-toast-dot"></span><span id="nav-toast-text" aria-live="polite"></span></div></div>`;
 const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Beyond Automation home"><span>Beyond<br>Automation</span></a><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>© ${new Date().getFullYear()} Beyond Automation.</p></div></footer>`;
 const cta = `<section class="container"><div class="cta-strip">${icon('calendar')}<div><h2>Let’s explore what automation can do for your business.</h2><p>Start with a free 30-minute phone call. No obligation.</p></div><a class="button" href="/book">Book a Consultation</a></div></section>`;
 const wave = `<div class="wave-art" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="wave w${i}"></i>`).join('')}</div>`;
@@ -299,7 +299,7 @@ const selectedProjectsSection = `<section class="projects-scene" id="selected-pr
  <div class="projects-inner">
   <p class="poc-kicker"><span class="poc-square" aria-hidden="true"></span>Projects</p>
   <h2 id="selected-projects-heading" class="projects-title">Selected Projects</h2>
-  <p class="projects-hint">${projectsList.length} case studies · use the arrows or tabs to browse</p>
+  <p class="projects-hint">${projectsList.length} case studies · use the arrows, tabs or swipe to browse</p>
   <div class="proj-carousel" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Selected Projects">
    <div class="proj-tabs">${projectsList.map((p, i) => `<button type="button" class="proj-tab${i === 0 ? ' is-active' : ''}" data-proj-dot="${i}" aria-label="Show project ${i + 1}: ${p.short}"${i === 0 ? ' aria-current="true"' : ''}><small>${String(i + 1).padStart(2, '0')}</small>${p.short}</button>`).join('')}</div>
    <button type="button" class="proj-hit proj-hit-prev" tabindex="-1" aria-hidden="true"></button>
@@ -404,14 +404,48 @@ function initProjectsCarousel() {
   if (e.key === 'ArrowRight') { go(index + 1); sync(); }
   if (e.key === 'ArrowLeft') { go(index - 1); sync(); }
  });
- let startX = null;
- root.addEventListener('pointerdown', (e) => { startX = e.clientX; });
- root.addEventListener('pointerup', (e) => {
-  if (startX === null) return;
-  const dx = e.clientX - startX; startX = null;
-  if (Math.abs(dx) > 60) { go(index + (dx < 0 ? 1 : -1)); sync(); }
+ // Swipe left or right to change project. On touch the track follows the finger, then settles on the next or previous project.
+ let startX = null, startY = null, dragging = false, swiped = false;
+ const stageScale = () => (root.getBoundingClientRect().width / 1920) || 1;
+ const releaseDrag = () => {
+  dragging = false;
+  track.classList.remove('is-dragging');
+  track.style.removeProperty('--drag');
+ };
+ root.addEventListener('pointerdown', (e) => {
+  if (e.button > 0) return;
+  startX = e.clientX; startY = e.clientY; dragging = false;
  });
- root.addEventListener('pointercancel', () => { startX = null; });
+ root.addEventListener('pointermove', (e) => {
+  if (startX === null || e.pointerType !== 'touch') return;
+  const dx = e.clientX - startX, dy = e.clientY - startY;
+  if (!dragging) {
+   if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) { startX = null; return; }
+   if (Math.abs(dx) < 10) return;
+   dragging = true;
+   track.classList.add('is-dragging');
+   try { root.setPointerCapture(e.pointerId); } catch {}
+  }
+  track.style.setProperty('--drag', (dx / stageScale()).toFixed(1) + 'px');
+ });
+ const endSwipe = (e, cancelled) => {
+  if (startX === null) return;
+  const dx = e.clientX - startX;
+  const wasDragging = dragging;
+  startX = null;
+  releaseDrag();
+  if (cancelled || !wasDragging && Math.abs(dx) < 60) return;
+  if (Math.abs(dx) > 60) {
+   swiped = true;
+   setTimeout(() => { swiped = false; }, 350);
+   go(index + (dx < 0 ? 1 : -1));
+   sync();
+  }
+ };
+ root.addEventListener('pointerup', (e) => endSwipe(e, false));
+ root.addEventListener('pointercancel', (e) => endSwipe(e, true));
+ // A swipe that starts and ends on an arrow zone must not also count as a tap on that zone.
+ root.addEventListener('click', (e) => { if (swiped) { swiped = false; e.preventDefault(); e.stopPropagation(); } }, true);
  root.querySelector('.proj-hit-prev').addEventListener('click', () => { go(index - 1); sync(); });
  root.querySelector('.proj-hit-next').addEventListener('click', () => { go(index + 1); sync(); });
  if (!reduce) {
@@ -743,6 +777,11 @@ function fitHomeStage() {
  const stage = document.querySelector('[data-home-stage]');
  const wrap = stage?.parentElement;
  if (!stage || !wrap || !document.body.classList.contains('is-home')) return;
+ if (!wrap.dataset.noScroll) {
+  // The wrap clips the scaled stage; stop anything (nav links, focus, find in page) from scrolling inside it.
+  wrap.dataset.noScroll = '1';
+  wrap.addEventListener('scroll', () => { wrap.scrollTop = 0; wrap.scrollLeft = 0; });
+ }
  const scale = wrap.clientWidth / HOME_STAGE_WIDTH;
  stage.style.transform = `scale(${scale})`;
  const rawH = Math.max(stage.scrollHeight, stage.offsetHeight, 1);
@@ -871,7 +910,7 @@ function setupSiteChrome() {
  const ticks = buildDialTicks(DIAL_CX, DIAL_CY, 64.5, 67.2, 70.0, 72);
  let gearMasterEl = null, gearUpperEl = null, gearLowerEl = null, arcOuterEl = null, arcInnerEl = null;
  if (emblemHost) {
-  emblemHost.innerHTML = `<svg width="74" height="68" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="header-emblem-svg" role="img" aria-label="Beyond Automation animated emblem"><defs><linearGradient id="hdr-brushed-silver" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#D4D4D8"/><stop offset="72%" stop-color="#8A8A96"/><stop offset="100%" stop-color="#C4C4CC"/></linearGradient><linearGradient id="hdr-metal-rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.45"/><stop offset="100%" stop-color="#F4F4F5" stop-opacity="0.75"/></linearGradient><linearGradient id="hdr-knockout-band" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#09090D" stop-opacity="0.11"/><stop offset="10%" stop-color="#09090D" stop-opacity="0.7"/><stop offset="90%" stop-color="#09090D" stop-opacity="0.7"/><stop offset="100%" stop-color="#09090D" stop-opacity="0.11"/></linearGradient><path id="hdr-beyond-arc" d="M 38 72 A 84 84 0 0 1 182 72"/></defs><g id="hdr-arc-outer"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="74.5" stroke="#D4D4D8" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="36 12 10 10 48 16" stroke-linecap="round"/></g><path d="${ticks.minor}" stroke="#A1A1AA" stroke-opacity="0.42" stroke-width="1" stroke-linecap="round"/><path d="${ticks.major}" stroke="#F4F4F5" stroke-opacity="0.78" stroke-width="1.35" stroke-linecap="round"/><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="64" stroke="#F4F4F5" stroke-opacity="0.82" stroke-width="1.45"/><g id="hdr-arc-inner"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="58.5" stroke="#E5B869" stroke-opacity="0.58" stroke-width="1.2" stroke-dasharray="24 10 6 8 34 14" stroke-linecap="round"/></g><circle cx="${DIAL_CX}" cy="${DIAL_CY - 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX}" cy="${DIAL_CY + 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX - 64}" cy="${DIAL_CY}" r="2.0" fill="#E5B869"/><circle cx="${DIAL_CX + 64}" cy="${DIAL_CY}" r="2.0" fill="#E5B869"/><g id="hdr-gear-master">${buildSkeletonGearPaths(masterCfg, g1.x, g1.y)}</g><g id="hdr-gear-upper">${buildSkeletonGearPaths(pinionCfg, g2.x, g2.y)}</g><g id="hdr-gear-lower">${buildSkeletonGearPaths(pinionCfg, g3.x, g3.y)}</g><rect x="14" y="${DIAL_CY - 15.5}" width="192" height="31" rx="4" fill="url(#hdr-knockout-band)"/><line x1="28" y1="${DIAL_CY - 15.5}" x2="192" y2="${DIAL_CY - 15.5}" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/><line x1="28" y1="${DIAL_CY + 15.5}" x2="192" y2="${DIAL_CY + 15.5}" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/><text x="${DIAL_CX}" y="${DIAL_CY + 0.8}" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="22.5" letter-spacing="0.06em">AUTOMATION</text><text fill="#E5B869" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="23.5" letter-spacing="0.26em"><textPath href="#hdr-beyond-arc" startOffset="50%" text-anchor="middle">BEYOND</textPath></text></svg>`;
+  emblemHost.innerHTML = `<svg width="74" height="68" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="header-emblem-svg" role="img" aria-label="Beyond Automation animated emblem"><defs><linearGradient id="hdr-brushed-silver" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#D4D4D8"/><stop offset="72%" stop-color="#8A8A96"/><stop offset="100%" stop-color="#C4C4CC"/></linearGradient><linearGradient id="hdr-metal-rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.45"/><stop offset="100%" stop-color="#F4F4F5" stop-opacity="0.75"/></linearGradient><path id="hdr-beyond-arc" d="M 38 72 A 84 84 0 0 1 182 72"/></defs><g id="hdr-arc-outer"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="74.5" stroke="#D4D4D8" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="36 12 10 10 48 16" stroke-linecap="round"/></g><path d="${ticks.minor}" stroke="#A1A1AA" stroke-opacity="0.42" stroke-width="1" stroke-linecap="round"/><path d="${ticks.major}" stroke="#F4F4F5" stroke-opacity="0.78" stroke-width="1.35" stroke-linecap="round"/><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="64" stroke="#F4F4F5" stroke-opacity="0.82" stroke-width="1.45"/><g id="hdr-arc-inner"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="58.5" stroke="#E5B869" stroke-opacity="0.58" stroke-width="1.2" stroke-dasharray="24 10 6 8 34 14" stroke-linecap="round"/></g><circle cx="${DIAL_CX}" cy="${DIAL_CY - 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX}" cy="${DIAL_CY + 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX - 64}" cy="${DIAL_CY}" r="2.0" fill="#E5B869"/><circle cx="${DIAL_CX + 64}" cy="${DIAL_CY}" r="2.0" fill="#E5B869"/><g id="hdr-gear-master">${buildSkeletonGearPaths(masterCfg, g1.x, g1.y)}</g><g id="hdr-gear-upper">${buildSkeletonGearPaths(pinionCfg, g2.x, g2.y)}</g><g id="hdr-gear-lower">${buildSkeletonGearPaths(pinionCfg, g3.x, g3.y)}</g><text x="${DIAL_CX}" y="${DIAL_CY + 0.8}" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="22.5" letter-spacing="0.06em">AUTOMATION</text><text fill="#E5B869" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="23.5" letter-spacing="0.26em"><textPath href="#hdr-beyond-arc" startOffset="50%" text-anchor="middle">BEYOND</textPath></text></svg>`;
   gearMasterEl = document.getElementById('hdr-gear-master');
   gearUpperEl = document.getElementById('hdr-gear-upper');
   gearLowerEl = document.getElementById('hdr-gear-lower');
@@ -980,6 +1019,7 @@ function setupSiteChrome() {
   mobileToggle?.setAttribute('aria-expanded', 'false');
  }
  if (mobileToggle && mobileDrawer) {
+  mobileToggle.dataset.bound = '1';
   mobileToggle.addEventListener('click', () => {
    const willOpen = mobileDrawer.classList.contains('hidden');
    mobileDrawer.classList.toggle('hidden');
@@ -1007,7 +1047,7 @@ function setupSiteChrome() {
   else showToast(`“${target}” section will connect below in the full page`);
  }));
  document.getElementById('selected-projects-link')?.addEventListener('click', () => document.getElementById('selected-projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
- document.getElementById('scroll-explore-btn')?.addEventListener('click', () => showToast('Scrolls down to Practical AI Solutions in the full page'));
+ document.getElementById('scroll-explore-btn')?.addEventListener('click', () => document.getElementById('practical-ai')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
  const modal = document.getElementById('consultation-modal');
  const backdrop = document.getElementById('modal-backdrop');
  const closeBtn = document.getElementById('modal-close-btn');
@@ -1046,7 +1086,7 @@ function setupSiteChrome() {
   const name = document.getElementById('input-name')?.value.trim() || 'there';
   const companyRaw = document.getElementById('input-company')?.value.trim();
   const company = companyRaw ? ` from ${companyRaw}` : '';
-  if (confirmationDetails) confirmationDetails.textContent = `Thanks, ${name}${company}. This ${chosenFormat.toLowerCase()} consultation preview is saved on this Mac only. No email was sent and no booking was made.`;
+  if (confirmationDetails) confirmationDetails.textContent = `Thanks, ${name}${company}. This form does not send messages yet, nothing was saved and no booking was made. Please use the Contact page to get in touch.`;
   bookingForm.classList.add('hidden');
   confirmationEl?.classList.remove('hidden');
   bookingForm.reset();

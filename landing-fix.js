@@ -78,7 +78,7 @@
     const phaseG3 = computeMeshingPhase(41, 16, 10);
     const ticks = buildDialTicks(DIAL_CX, DIAL_CY, 64.5, 67.2, 70.0, 72);
 
-    host.innerHTML = `<svg width="74" height="68" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="header-emblem-svg" role="img" aria-label="Beyond Automation animated emblem"><defs><linearGradient id="hdr-brushed-silver" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#D4D4D8"/><stop offset="72%" stop-color="#8A8A96"/><stop offset="100%" stop-color="#C4C4CC"/></linearGradient><linearGradient id="hdr-metal-rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.45"/><stop offset="100%" stop-color="#F4F4F5" stop-opacity="0.75"/></linearGradient><linearGradient id="hdr-knockout-band" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#09090D" stop-opacity="0.11"/><stop offset="10%" stop-color="#09090D" stop-opacity="0.7"/><stop offset="90%" stop-color="#09090D" stop-opacity="0.7"/><stop offset="100%" stop-color="#09090D" stop-opacity="0.11"/></linearGradient><path id="hdr-beyond-arc" d="M 38 72 A 84 84 0 0 1 182 72"/></defs><g id="hdr-arc-outer"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="74.5" stroke="#D4D4D8" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="36 12 10 10 48 16" stroke-linecap="round"/></g><path d="${ticks.minor}" stroke="#A1A1AA" stroke-opacity="0.42" stroke-width="1" stroke-linecap="round"/><path d="${ticks.major}" stroke="#F4F4F5" stroke-opacity="0.78" stroke-width="1.35" stroke-linecap="round"/><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="64" stroke="#F4F4F5" stroke-opacity="0.82" stroke-width="1.45"/><g id="hdr-arc-inner"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="58.5" stroke="#E5B869" stroke-opacity="0.58" stroke-width="1.2" stroke-dasharray="24 10 6 8 34 14" stroke-linecap="round"/></g><circle cx="${DIAL_CX}" cy="${DIAL_CY - 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX}" cy="${DIAL_CY + 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX - 64}" cy="${DIAL_CY}" r="2" fill="#E5B869"/><circle cx="${DIAL_CX + 64}" cy="${DIAL_CY}" r="2" fill="#E5B869"/><g id="hdr-gear-master">${buildSkeletonGearPaths(masterCfg, g1.x, g1.y)}</g><g id="hdr-gear-upper">${buildSkeletonGearPaths(pinionCfg, g2.x, g2.y)}</g><g id="hdr-gear-lower">${buildSkeletonGearPaths(pinionCfg, g3.x, g3.y)}</g><rect x="14" y="${DIAL_CY - 15.5}" width="192" height="31" rx="4" fill="url(#hdr-knockout-band)"/><line x1="28" y1="${DIAL_CY - 15.5}" x2="192" y2="${DIAL_CY - 15.5}" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/><line x1="28" y1="${DIAL_CY + 15.5}" x2="192" y2="${DIAL_CY + 15.5}" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/><text x="${DIAL_CX}" y="${DIAL_CY + 0.8}" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="22.5" letter-spacing="0.06em">AUTOMATION</text><text fill="#E5B869" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="23.5" letter-spacing="0.26em"><textPath href="#hdr-beyond-arc" startOffset="50%" text-anchor="middle">BEYOND</textPath></text></svg>`;
+    host.innerHTML = `<svg width="74" height="68" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="header-emblem-svg" role="img" aria-label="Beyond Automation animated emblem"><defs><linearGradient id="hdr-brushed-silver" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#D4D4D8"/><stop offset="72%" stop-color="#8A8A96"/><stop offset="100%" stop-color="#C4C4CC"/></linearGradient><linearGradient id="hdr-metal-rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.45"/><stop offset="100%" stop-color="#F4F4F5" stop-opacity="0.75"/></linearGradient><path id="hdr-beyond-arc" d="M 38 72 A 84 84 0 0 1 182 72"/></defs><g id="hdr-arc-outer"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="74.5" stroke="#D4D4D8" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="36 12 10 10 48 16" stroke-linecap="round"/></g><path d="${ticks.minor}" stroke="#A1A1AA" stroke-opacity="0.42" stroke-width="1" stroke-linecap="round"/><path d="${ticks.major}" stroke="#F4F4F5" stroke-opacity="0.78" stroke-width="1.35" stroke-linecap="round"/><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="64" stroke="#F4F4F5" stroke-opacity="0.82" stroke-width="1.45"/><g id="hdr-arc-inner"><circle cx="${DIAL_CX}" cy="${DIAL_CY}" r="58.5" stroke="#E5B869" stroke-opacity="0.58" stroke-width="1.2" stroke-dasharray="24 10 6 8 34 14" stroke-linecap="round"/></g><circle cx="${DIAL_CX}" cy="${DIAL_CY - 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX}" cy="${DIAL_CY + 64}" r="2.2" fill="#E5B869"/><circle cx="${DIAL_CX - 64}" cy="${DIAL_CY}" r="2" fill="#E5B869"/><circle cx="${DIAL_CX + 64}" cy="${DIAL_CY}" r="2" fill="#E5B869"/><g id="hdr-gear-master">${buildSkeletonGearPaths(masterCfg, g1.x, g1.y)}</g><g id="hdr-gear-upper">${buildSkeletonGearPaths(pinionCfg, g2.x, g2.y)}</g><g id="hdr-gear-lower">${buildSkeletonGearPaths(pinionCfg, g3.x, g3.y)}</g><text x="${DIAL_CX}" y="${DIAL_CY + 0.8}" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="22.5" letter-spacing="0.06em">AUTOMATION</text><text fill="#E5B869" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="23.5" letter-spacing="0.26em"><textPath href="#hdr-beyond-arc" startOffset="50%" text-anchor="middle">BEYOND</textPath></text></svg>`;
 
     const heroEmblemHost = document.getElementById('hero-emblem-host');
     const emblemSvg = host.querySelector('svg');
@@ -134,91 +134,7 @@
         node.classList.add('is-in');
       });
     });
-    const mobileToggle = document.getElementById('mobile-menu-toggle');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-    const iconHamburger = document.getElementById('icon-hamburger');
-    const iconClose = document.getElementById('icon-close');
-    function closeMobileDrawer() {
-      if (!mobileDrawer || mobileDrawer.classList.contains('hidden')) return;
-      mobileDrawer.classList.add('hidden');
-      iconHamburger && iconHamburger.classList.remove('hidden');
-      iconClose && iconClose.classList.add('hidden');
-      mobileToggle && mobileToggle.setAttribute('aria-expanded', 'false');
-    }
-    if (mobileToggle && mobileDrawer) {
-      mobileToggle.addEventListener('click', function () {
-        const willOpen = mobileDrawer.classList.contains('hidden');
-        mobileDrawer.classList.toggle('hidden');
-        iconHamburger && iconHamburger.classList.toggle('hidden');
-        iconClose && iconClose.classList.toggle('hidden');
-        mobileToggle.setAttribute('aria-expanded', String(willOpen));
-      });
-    }
-    const toast = document.getElementById('nav-toast');
-    const toastText = document.getElementById('nav-toast-text');
-    let toastTimer = null;
-    function showToast(msg) {
-      if (!toast || !toastText) return;
-      toastText.textContent = msg;
-      toast.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
-    }
-    const navSections = { 'AI Solutions': 'practical-ai', 'Build a POC': 'build-poc', 'Custom Systems': 'custom-systems', 'Projects': 'selected-projects' };
-    document.querySelectorAll('[data-nav-target]').forEach(btn => btn.addEventListener('click', function () {
-      const target = btn.getAttribute('data-nav-target');
-      closeMobileDrawer();
-      const section = navSections[target] && document.getElementById(navSections[target]);
-      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else showToast(`"${target}" section will connect below in the full page`);
-    }));
-    const projectsLink = document.getElementById('selected-projects-link');
-    if (projectsLink) projectsLink.addEventListener('click', () => document.getElementById('selected-projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    const scrollExploreBtn = document.getElementById('scroll-explore-btn');
-    if (scrollExploreBtn) scrollExploreBtn.addEventListener('click', () => showToast('Scrolls down to Practical AI Solutions in the full page'));
-    const modal = document.getElementById('consultation-modal');
-    const backdrop = document.getElementById('modal-backdrop');
-    const closeBtn = document.getElementById('modal-close-btn');
-    const doneBtn = document.getElementById('modal-done-btn');
-    const bookingForm = document.getElementById('booking-form');
-    const confirmationEl = document.getElementById('booking-confirmation');
-    const confirmationDetails = document.getElementById('confirmation-details');
-    const formatButtons = Array.from(document.querySelectorAll('.format-choice'));
-    let chosenFormat = 'Meet in London';
-    function openModal() {
-      if (!modal) return;
-      closeMobileDrawer();
-      bookingForm && bookingForm.classList.remove('hidden');
-      confirmationEl && confirmationEl.classList.add('hidden');
-      modal.classList.remove('hidden');
-      modal.classList.add('is-open');
-    }
-    function closeModal() {
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('is-open');
-    }
-    document.querySelectorAll('[data-open-modal="true"]').forEach(btn => btn.addEventListener('click', openModal));
-    closeBtn && closeBtn.addEventListener('click', closeModal);
-    doneBtn && doneBtn.addEventListener('click', closeModal);
-    backdrop && backdrop.addEventListener('click', closeModal);
-    window.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
-    });
-    formatButtons.forEach(btn => btn.addEventListener('click', function () {
-      chosenFormat = btn.getAttribute('data-meeting-format') || 'Meet in London';
-      formatButtons.forEach(b => b.classList.toggle('is-active', b === btn));
-    }));
-    if (bookingForm) bookingForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const name = (document.getElementById('input-name') || {}).value || 'there';
-      const companyValue = ((document.getElementById('input-company') || {}).value || '').trim();
-      const company = companyValue ? ` from ${companyValue}` : '';
-      if (confirmationDetails) confirmationDetails.textContent = `Thanks, ${name.trim() || 'there'}${company}. This ${chosenFormat.toLowerCase()} consultation preview is saved on this Mac only. No email was sent and no booking was made.`;
-      bookingForm.classList.add('hidden');
-      confirmationEl && confirmationEl.classList.remove('hidden');
-      bookingForm.reset();
-    });
+    // Menu, navigation, consultation pop-up and form handlers live in app.js; binding them here too made every click run twice.
     window.addEventListener('mousemove', function (e) {
       if (canvas) {
         const rect = canvas.getBoundingClientRect();
