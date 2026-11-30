@@ -56,9 +56,11 @@
   }
 
   function setOpen(next) {
+    const place = window.scrollY;
     open = next;
     root.classList.toggle("is-open", open);
     panel.hidden = !open;
+    window.scrollTo(0, place);
     root.querySelector(".ba-launch").setAttribute("aria-expanded", open ? "true" : "false");
     if (open && !greeted) {
       greeted = true;
@@ -286,7 +288,7 @@
           body: JSON.stringify({ sessionId: sessionId(), text, dialogue: true }),
         });
         const body = await response.json();
-        reply = body.reply || staff;
+        reply = response.ok && body.reply ? body.reply : "I can't reach the desk just now. Try again in a moment.";
       } catch {
         reply = "I can't reach the desk just now. Try again in a moment.";
       }
