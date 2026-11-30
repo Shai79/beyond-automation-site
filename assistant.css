@@ -10,7 +10,7 @@
 .ba-restore { display: none; border: 0; border-radius: 999px; padding: 8px 14px; background: #07111f; color: #fff; font: inherit; cursor: pointer; box-shadow: 0 10px 30px #07111f44; }
 .ba-assist.is-min .ba-dock, .ba-assist.is-min .ba-greet, .ba-assist.is-min .ba-panel { display: none !important; }
 .ba-assist.is-min .ba-restore { display: inline-flex; }
-.ba-greet { position: absolute; right: 72px; bottom: 8px; width: max-content; max-width: 230px; margin: 0; padding: 12px 14px; border: 0; border-radius: 16px 16px 4px 16px; background: #fff; color: #122033; box-shadow: 0 12px 40px #07111f33; text-align: left; cursor: pointer; }
+.ba-greet { position: absolute; right: 76px; bottom: 8px; width: max-content; max-width: 280px; margin: 0; padding: 12px 14px; border: 0; border-radius: 16px 16px 4px 16px; background: #fff; color: #122033; box-shadow: 0 12px 40px #07111f33; text-align: left; cursor: pointer; }
 .ba-greet strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: .95rem; }
 .ba-greet span { display: block; color: #5f738c; font-size: .86rem; }
 .ba-launch { width: 62px; height: 62px; border: 0; border-radius: 50%; padding: 0; background: #07111f; box-shadow: 0 10px 30px #07111f44; }
@@ -34,6 +34,9 @@
 .ba-mic svg { width: 18px; height: 18px; }
 .ba-mic.is-on { background: #e5b869; border-color: #e5b869; }
 .ba-send { background: #07111f; color: #fff; border-color: #07111f; font-weight: 700; }
-.ba-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 20px); margin: 0 10px 10px; padding: 10px; border: 0; border-radius: 12px; background: #128c7e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.ba-whatsapp svg { width: 18px; height: 18px; flex: none; }
-@media (max-width: 760px) { .ba-greet { display: none; } .ba-assist { right: 14px; bottom: 14px; } }
+.ba-channels { display: flex; gap: 8px; margin: 0 10px 10px; }
+.ba-whatsapp, .ba-telegram { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; margin: 0; padding: 10px; border: 0; border-radius: 12px; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.ba-whatsapp { background: #128c7e; }
+.ba-telegram { background: #229ed9; }
+.ba-whatsapp svg, .ba-telegram svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 760px) { .ba-assist { right: 14px; bottom: 14px; } .ba-greet { right: 0; bottom: 248px; max-width: min(260px, calc(100vw - 28px)); } }

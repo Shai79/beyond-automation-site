@@ -602,7 +602,8 @@ body.is-home{background:var(--obsidian);color:var(--ink-white)}
 @media(min-width:640px){.site-brand{left:32px}}
 @media(min-width:1024px){.site-brand{left:48px}}
 @media(min-width:1280px){.site-brand{left:64px}}
-.header-emblem-host{width:74px;height:68px;display:flex;align-items:center;justify-content:center;transition:transform .3s ease}
+.header-emblem-host{width:68px;height:68px;display:flex;align-items:center;justify-content:center;transition:transform .3s ease}
+.header-emblem-img{width:68px;height:68px;display:block;object-fit:cover;border-radius:50%}
 .site-brand:hover .header-emblem-host{transform:scale(1.03)}
 .header-emblem-svg{width:74px;height:68px;overflow:visible}
 /* Hero emblem: large, faded, on the right above the waves (decorative only) */

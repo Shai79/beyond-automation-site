@@ -86,6 +86,7 @@
       heroEmblemHost.dataset.ready = '1';
       heroEmblemHost.innerHTML = emblemSvg.outerHTML.replace(/hdr-/g, 'hero-').replace('header-emblem-svg', 'hero-emblem-svg').replace('aria-label="Beyond Automation animated emblem"', 'aria-hidden="true" focusable="false"').replace(/width="74" height="68"/, '');
     }
+    host.innerHTML = '<img class="header-emblem-img" src="/assets/mark.png?v=7" width="68" height="68" alt="">';
 
     const gearMasterEl = document.getElementById('hdr-gear-master');
     const gearUpperEl = document.getElementById('hdr-gear-upper');
