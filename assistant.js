@@ -246,11 +246,10 @@
         body: JSON.stringify({ phone: theirNumber, text }),
       });
       const body = await response.json();
-      if (body.sent && !whatsappTold) {
+      if (!whatsappTold) {
         whatsappTold = true;
-        add("bot", "I'll send the answers to your WhatsApp.");
+        add("bot", body.sent ? "I'll send the answers to your WhatsApp." : (body.error || "WhatsApp did not accept the message. We can keep talking here."));
       }
-      if (!body.sent) add("bot", body.error || "WhatsApp did not accept the message. We can keep talking here.");
     } catch { /* the answer stays in the chat */ }
   }
 
