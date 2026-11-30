@@ -53,7 +53,7 @@
     item.className = role;
     item.textContent = text;
     log.append(item);
-    item.scrollIntoView({ block: "end" });
+    log.scrollTop = log.scrollHeight;
   }
 
   function setOpen(next) {
