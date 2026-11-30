@@ -2,7 +2,7 @@
   const staff = "A member of staff will contact you within 24 hours. Is there anything else I can help with?";
   const greeting = "Hi, I am Beyond's real AI assistant. How may I help you today?";
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-  const api = local ? "http://127.0.0.1:8790" : "https://region-appears-per-missed.trycloudflare.com";
+  const api = local ? "http://127.0.0.1:8790" : "https://costumes-stud-app-hwy.trycloudflare.com";
   const root = document.createElement("div");
   root.className = "ba-assist";
   root.innerHTML = `
