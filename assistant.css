@@ -1,10 +1,21 @@
-.ba-assist { position: fixed; right: 22px; bottom: 22px; z-index: 40; font-family: "DM Sans", sans-serif; }
+.ba-assist { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; font-family: "DM Sans", sans-serif; }
+.ba-dock { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.ba-icon, .ba-min { border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; box-shadow: 0 10px 30px #07111f33; cursor: pointer; }
+.ba-icon { width: 52px; height: 52px; color: #fff; }
+.ba-icon svg { width: 28px; height: 28px; }
+.ba-wa { background: #25d366; }
+.ba-tg { background: #229ed9; }
+.ba-min { width: 36px; height: 36px; background: #fff; color: #122033; }
+.ba-min svg { width: 18px; height: 18px; }
+.ba-restore { display: none; border: 0; border-radius: 999px; padding: 8px 14px; background: #07111f; color: #fff; font: inherit; cursor: pointer; box-shadow: 0 10px 30px #07111f44; }
+.ba-assist.is-min .ba-dock, .ba-assist.is-min .ba-greet, .ba-assist.is-min .ba-panel { display: none !important; }
+.ba-assist.is-min .ba-restore { display: inline-flex; }
 .ba-greet { position: absolute; right: 72px; bottom: 8px; width: max-content; max-width: 230px; margin: 0; padding: 12px 14px; border: 0; border-radius: 16px 16px 4px 16px; background: #fff; color: #122033; box-shadow: 0 12px 40px #07111f33; text-align: left; cursor: pointer; }
 .ba-greet strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: .95rem; }
 .ba-greet span { display: block; color: #5f738c; font-size: .86rem; }
 .ba-launch { width: 62px; height: 62px; border: 0; border-radius: 50%; padding: 0; background: #07111f; box-shadow: 0 10px 30px #07111f44; }
 .ba-launch img { width: 100%; height: 100%; border-radius: 50%; display: block; }
-.ba-panel { position: absolute; right: 0; bottom: 76px; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); display: none; flex-direction: column; background: #fff; color: #122033; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 60px #07111f40; }
+.ba-panel { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 160px)); display: none; flex-direction: column; background: #fff; color: #122033; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 60px #07111f40; }
 .ba-assist.is-open .ba-panel { display: flex; }
 .ba-assist.is-open .ba-greet { display: none; }
 .ba-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #07111f; color: #fff; }
@@ -24,4 +35,5 @@
 .ba-mic.is-on { background: #e5b869; border-color: #e5b869; }
 .ba-send { background: #07111f; color: #fff; border-color: #07111f; font-weight: 700; }
 .ba-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 20px); margin: 0 10px 10px; padding: 10px; border: 0; border-radius: 12px; background: #128c7e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.ba-whatsapp svg { width: 18px; height: 18px; flex: none; }
 @media (max-width: 760px) { .ba-greet { display: none; } .ba-assist { right: 14px; bottom: 14px; } }
