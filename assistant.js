@@ -1,5 +1,6 @@
 (function () {
-  const whatsapp = "https://wa.me/447446587523?text=" + encodeURIComponent("Hello, Beyond Automation.");
+  const owner = "447908168676";
+  const whatsapp = "https://wa.me/" + owner + "?text=" + encodeURIComponent("Hello, Beyond Automation.");
   const staff = "A member of staff will contact you within 24 hours. Is there anything else I can help with?";
   const greeting = "Hello, this is Beyond Automation. I can explain our services, or you can message us on WhatsApp.";
   const services = "We build practical AI for a business: customer service and sales agents, voice agents, WhatsApp and website chat, team assistants, document processing, social media systems, and integration and training. A person approves anything that is posted. The next step is a free 30-minute consultation. There are no prices published on the site.";
@@ -80,8 +81,9 @@
 
   async function say(text) {
     add("you", text);
+    const replyTo = fallback(text);
     if (!api) {
-      add("bot", fallback(text));
+      add("bot", replyTo);
       return;
     }
     try {
@@ -94,9 +96,9 @@
         }),
       });
       const body = await response.json();
-      add("bot", body.reply || staff);
+      add("bot", body.reply || replyTo);
     } catch {
-      add("bot", fallback(text));
+      add("bot", replyTo);
     }
   }
 
