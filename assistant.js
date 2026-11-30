@@ -19,8 +19,7 @@
         <button type="button" class="ba-telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.5 2.8 11.2c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.3-.5-1.9-1.6-1.4z"/></svg>Telegram</button>
       </div>
       <form class="ba-form">
-        <label class="sr" for="ba-message">Message</label>
-        <textarea id="ba-message" rows="1" placeholder="Type and press Enter"></textarea>
+        <textarea id="ba-message" rows="1" placeholder="Type and press Enter" aria-label="Message"></textarea>
         <button type="button" class="ba-mic" aria-pressed="false" aria-label="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
         <button type="submit" class="ba-send" aria-label="Send">↑</button>
       </form>
