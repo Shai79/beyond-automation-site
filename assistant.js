@@ -1,8 +1,6 @@
 (function () {
-  const owner = "447908168676";
-  const whatsapp = "https://wa.me/" + owner + "?text=" + encodeURIComponent("Hello, Beyond Automation.");
   const staff = "A member of staff will contact you within 24 hours. Is there anything else I can help with?";
-  const greeting = "Hello, this is Beyond Automation. I can explain our services, or you can message us on WhatsApp.";
+  const greeting = "Hello, this is Beyond Automation. I can explain our services.";
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const api = local ? "http://127.0.0.1:8790" : "https://region-appears-per-missed.trycloudflare.com";
   const root = document.createElement("div");
@@ -16,7 +14,7 @@
         <button type="button" class="ba-close" aria-label="Close chat">×</button>
       </header>
       <ol class="ba-log"></ol>
-      <a class="ba-whatsapp" href="${whatsapp}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <button type="button" class="ba-whatsapp">Send the answer to my WhatsApp</button>
       <form class="ba-form">
         <label class="sr" for="ba-message">Message</label>
         <textarea id="ba-message" rows="1" placeholder="Type and press Enter"></textarea>
@@ -63,9 +61,16 @@
 
   let live = false;
   let speakingText = "";
+  let voiceOpen = false;
   let audioCtx = null;
   let playToken = 0;
   let spokenUntil = 0;
+  let bargeMark = 0;
+  let bargeStream = null;
+  let askNumber = false;
+  let lastReply = "";
+  let whatsappTold = false;
+  let theirNumber = sessionStorage.getItem("ba-their-whatsapp") || "";
   const playing = [];
 
   function sessionId() {
@@ -83,13 +88,77 @@
     return audioCtx;
   }
 
+  function readNumber(text) {
+    const digits = String(text || "").replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 15) return "";
+    if (String(text).trim().startsWith("+")) return `+${digits}`;
+    if (digits.startsWith("44")) return `+${digits}`;
+    if (digits.startsWith("0")) return `+44${digits.slice(1)}`;
+    return "";
+  }
+
+  function stopBarge() {
+    bargeMark += 1;
+    if (bargeStream) {
+      bargeStream.getTracks().forEach((track) => track.stop());
+      bargeStream = null;
+    }
+  }
+
   function stopAudio() {
     playToken += 1;
+    voiceOpen = false;
+    stopBarge();
     for (const source of playing) {
       try { source.stop(); } catch { /* already finished */ }
     }
     playing.length = 0;
     spokenUntil = 0;
+  }
+
+  function watchInterrupt(token) {
+    if (!live || !navigator.mediaDevices?.getUserMedia) return;
+    const mark = ++bargeMark;
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } }).then((stream) => {
+      if (mark !== bargeMark || token !== playToken || !voiceOpen) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      bargeStream = stream;
+      const audio = audioContext();
+      const source = audio.createMediaStreamSource(stream);
+      const analyser = audio.createAnalyser();
+      analyser.fftSize = 1024;
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.fftSize);
+      const opened = performance.now();
+      let loud = 0;
+      const tick = () => {
+        if (mark !== bargeMark || token !== playToken || !voiceOpen) {
+          stream.getTracks().forEach((track) => track.stop());
+          if (bargeStream === stream) bargeStream = null;
+          return;
+        }
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 1) {
+          const sample = (data[i] - 128) / 128;
+          sum += sample * sample;
+        }
+        const level = Math.sqrt(sum / data.length);
+        if (performance.now() - opened > 700 && level > 0.2) loud += 1;
+        else loud = 0;
+        if (loud >= 10) {
+          stream.getTracks().forEach((track) => track.stop());
+          bargeStream = null;
+          stopAudio();
+          listen();
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }).catch(() => { /* playback continues if the microphone is unavailable */ });
   }
 
   function closeMic() {
@@ -120,42 +189,82 @@
     source.onended = () => {
       const index = playing.indexOf(source);
       if (index >= 0) playing.splice(index, 1);
-      if (token === playToken && !playing.length && live) listen();
+      if (token === playToken && !voiceOpen && !playing.length && live) listen();
     };
   }
 
   async function playReply(text, token) {
-    if (live) listen();
-    if (!api) return;
-    const response = await fetch(api + "/api/speak", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text, provider: "gemini" }),
-    });
-    if (!response.ok || token !== playToken) return;
-    const rate = Number(response.headers.get("x-audio-rate")) || 24000;
-    const reader = response.body.getReader();
-    let pending = new Uint8Array(0);
-    while (true) {
-      const { done, value } = await reader.read();
-      if (token !== playToken) {
-        reader.cancel();
-        return;
-      }
-      if (value?.byteLength) {
-        const merged = new Uint8Array(pending.length + value.length);
-        merged.set(pending);
-        merged.set(value, pending.length);
-        const even = merged.length - (merged.length % 2);
-        if (even) schedulePcm(merged.slice(0, even), rate, token);
-        pending = merged.slice(even);
-      }
-      if (done) break;
+    if (!api) {
+      if (live) listen();
+      return;
     }
-    if (token === playToken && !spokenUntil && live) listen();
+    voiceOpen = true;
+    generation += 1;
+    recognition?.abort();
+    watchInterrupt(token);
+    try {
+      const response = await fetch(api + "/api/speak", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text, provider: "gemini" }),
+      });
+      if (!response.ok || token !== playToken) return;
+      const rate = Number(response.headers.get("x-audio-rate")) || 24000;
+      const reader = response.body.getReader();
+      let pending = new Uint8Array(0);
+      while (true) {
+        const { done, value } = await reader.read();
+        if (token !== playToken) {
+          reader.cancel();
+          return;
+        }
+        if (value?.byteLength) {
+          const merged = new Uint8Array(pending.length + value.length);
+          merged.set(pending);
+          merged.set(value, pending.length);
+          const even = merged.length - (merged.length % 2);
+          if (even) schedulePcm(merged.slice(0, even), rate, token);
+          pending = merged.slice(even);
+        }
+        if (done) break;
+      }
+      if (pending.length >= 2 && token === playToken) schedulePcm(pending.slice(0, pending.length - (pending.length % 2)), rate, token);
+    } finally {
+      if (token !== playToken) return;
+      voiceOpen = false;
+      stopBarge();
+      if (!playing.length && live) listen();
+    }
+  }
+
+  async function deliver(text) {
+    if (!theirNumber || !text || !api) return;
+    try {
+      const response = await fetch(api + "/api/whatsapp", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ phone: theirNumber, text }),
+      });
+      const body = await response.json();
+      if (body.sent && !whatsappTold) {
+        whatsappTold = true;
+        add("bot", "I'll send the answers to your WhatsApp.");
+      }
+      if (!body.sent) add("bot", body.error || "WhatsApp did not accept the message. We can keep talking here.");
+    } catch { /* the answer stays in the chat */ }
   }
 
   async function say(text) {
+    const number = askNumber ? readNumber(text) : "";
+    if (askNumber && number) {
+      askNumber = false;
+      theirNumber = number;
+      sessionStorage.setItem("ba-their-whatsapp", number);
+      add("you", number);
+      await deliver(lastReply || "Beyond Automation will send answers to this number.");
+      return;
+    }
+    askNumber = false;
     stopAudio();
     const token = playToken;
     generation += 1;
@@ -172,12 +281,14 @@
         const body = await response.json();
         reply = body.reply || staff;
       } catch {
-        reply = "I can't reach the desk just now. You can message us on WhatsApp, or try again in a moment.";
+        reply = "I can't reach the desk just now. Try again in a moment.";
       }
     }
     if (token !== playToken) return;
     add("bot", reply);
     speakingText = reply;
+    lastReply = reply;
+    if (theirNumber) deliver(reply);
     await playReply(reply, token);
   }
 
@@ -195,7 +306,6 @@
       if (current !== generation) return;
       heard = [...event.results].map((result) => result[0].transcript).join(" ").trim();
       box.value = heard;
-      if (playing.length) stopAudio();
     };
     recognition.onend = () => {
       if (current !== generation || !live) return;
@@ -229,6 +339,11 @@
     box.value = "";
     heard = "";
     say(text);
+  });
+
+  root.querySelector(".ba-whatsapp").addEventListener("click", () => {
+    askNumber = true;
+    add("bot", "If you would like the answer on WhatsApp, type your mobile number. If not, just carry on here.");
   });
 
   mic.addEventListener("click", () => {

@@ -23,5 +23,5 @@
 .ba-mic svg { width: 18px; height: 18px; }
 .ba-mic.is-on { background: #e5b869; border-color: #e5b869; }
 .ba-send { background: #07111f; color: #fff; border-color: #07111f; font-weight: 700; }
-.ba-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 10px 10px; padding: 10px; border-radius: 12px; background: #128c7e; color: #fff; font-weight: 700; }
+.ba-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 20px); margin: 0 10px 10px; padding: 10px; border: 0; border-radius: 12px; background: #128c7e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 @media (max-width: 760px) { .ba-greet { display: none; } .ba-assist { right: 14px; bottom: 14px; } }
