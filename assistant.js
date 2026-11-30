@@ -172,10 +172,14 @@
     }).catch(() => { /* playback continues if the microphone is unavailable */ });
   }
 
+  let pauseTimer = 0;
+  let committed = "";
+
   function closeMic() {
     live = false;
     permitted = false;
     listening = false;
+    clearTimeout(pauseTimer);
     generation += 1;
     recognition?.abort();
     mic.classList.remove("is-on");
@@ -300,6 +304,7 @@
       return;
     }
     askNumber = false;
+    clearTimeout(pauseTimer);
     stopAudio();
     const token = playToken;
     generation += 1;
@@ -413,21 +418,35 @@
     const previous = recognition;
     recognition = new SpeechRecognition();
     recognition.lang = "en-GB";
+    recognition.continuous = true;
     recognition.interimResults = true;
-    heard = "";
+    const dangling = (value) => /\b(and|or|but|so|because|which|that|with|about|for|like|to|of|a|an|the|my|mine|more|less|around|than|if|when)\s*$/i.test(value);
+    const sendHeard = () => {
+      const text = (heard || "").trim();
+      if (!live || !text) return;
+      heard = "";
+      committed = "";
+      box.value = "";
+      const echo = speakingText && speakingText.toLowerCase().includes(text.toLowerCase());
+      if (!echo) say(text);
+    };
+    const scheduleSend = () => {
+      clearTimeout(pauseTimer);
+      const text = (heard || "").trim();
+      if (!text) return;
+      pauseTimer = setTimeout(sendHeard, dangling(text) ? 4000 : 1700);
+    };
     recognition.onresult = (event) => {
       if (current !== generation) return;
-      heard = [...event.results].map((result) => result[0].transcript).join(" ").trim();
+      const latest = [...event.results].map((result) => result[0].transcript).join(" ").trim();
+      heard = `${committed} ${latest}`.replace(/\s+/g, " ").trim();
       box.value = heard;
+      scheduleSend();
     };
     recognition.onend = () => {
       if (current !== generation || !live) return;
-      const text = heard.trim();
-      heard = "";
-      box.value = "";
-      const echo = speakingText && text && speakingText.toLowerCase().includes(text.toLowerCase());
-      if (text && !echo) say(text);
-      else listen();
+      committed = (heard || "").trim();
+      listen();
     };
     previous?.abort();
     try { recognition.start(); } catch { /* already starting */ }
