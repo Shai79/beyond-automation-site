@@ -53,6 +53,7 @@
     item.textContent = text;
     log.append(item);
     log.scrollTop = log.scrollHeight;
+    return item;
   }
 
   function setOpen(next) {
@@ -195,6 +196,7 @@
     const startAt = Math.max(spokenUntil || audio.currentTime, audio.currentTime + 0.02);
     source.start(startAt);
     spokenUntil = startAt + buffer.duration;
+    source._startAt = startAt;
     playing.push(source);
     source.onended = () => {
       const index = playing.indexOf(source);
@@ -203,9 +205,25 @@
     };
   }
 
-  async function playReply(text, token) {
+  function showWithVoice(sentence, token, onStart) {
+    const job = fetch(api + "/api/speak", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: sentence, provider: "gemini" }),
+    });
+    return { job, sentence, token, onStart };
+  }
+
+  async function playReady(ready) {
+    const { job, sentence, token, onStart } = ready;
+    let started = false;
+    const reveal = () => {
+      if (started || token !== playToken) return;
+      started = true;
+      onStart(sentence);
+    };
     if (!api) {
-      if (live) listen();
+      reveal();
       return;
     }
     voiceOpen = true;
@@ -213,15 +231,17 @@
     recognition?.abort();
     watchInterrupt(token);
     try {
-      const response = await fetch(api + "/api/speak", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text, provider: "gemini" }),
-      });
+      const response = await job;
       if (!response.ok || token !== playToken) return;
       const rate = Number(response.headers.get("x-audio-rate")) || 24000;
       const reader = response.body.getReader();
       let pending = new Uint8Array(0);
+      let firstAt = null;
+      const take = (bytes) => {
+        const before = spokenUntil;
+        schedulePcm(bytes, rate, token);
+        if (firstAt == null) firstAt = Math.max(before || audioContext().currentTime, audioContext().currentTime);
+      };
       while (true) {
         const { done, value } = await reader.read();
         if (token !== playToken) {
@@ -233,17 +253,23 @@
           merged.set(pending);
           merged.set(value, pending.length);
           const even = merged.length - (merged.length % 2);
-          if (even) schedulePcm(merged.slice(0, even), rate, token);
+          if (even) take(merged.slice(0, even));
           pending = merged.slice(even);
         }
         if (done) break;
       }
-      if (pending.length >= 2 && token === playToken) schedulePcm(pending.slice(0, pending.length - (pending.length % 2)), rate, token);
+      if (pending.length >= 2 && token === playToken) take(pending.slice(0, pending.length - (pending.length % 2)));
+      if (firstAt == null || token !== playToken) return;
+      const wait = Math.max(0, (firstAt - audioContext().currentTime) * 1000);
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      reveal();
+    } catch {
+      /* the line still appears if the voice fails */
     } finally {
       if (token !== playToken) return;
+      reveal();
       voiceOpen = false;
       stopBarge();
-      if (!playing.length && live) listen();
     }
   }
 
@@ -279,26 +305,104 @@
     generation += 1;
     recognition?.abort();
     add("you", text);
-    let reply = staff;
+    const item = add("bot", "");
+    item.classList.add("is-wait");
+    let reply = "";
+    let buffer = "";
+    let queued = false;
+    let chain = Promise.resolve();
+    const reveal = (sentence) => {
+      if (token !== playToken) return;
+      item.classList.remove("is-wait");
+      item.textContent = `${item.textContent}${item.textContent ? " " : ""}${sentence.trim()}`;
+      log.scrollTop = log.scrollHeight;
+    };
+    const queueSentence = (sentence) => {
+      const clean = sentence.replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      queued = true;
+      reveal(clean);
+      const ready = showWithVoice(clean, token, () => {});
+      chain = chain.then(() => playReady(ready));
+    };
+    const takeSentences = (force) => {
+      while (true) {
+        const match = buffer.match(/^[\s\S]*?[.!?]+(?:\s+|$)/);
+        if (!match) break;
+        queueSentence(match[0]);
+        buffer = buffer.slice(match[0].length);
+      }
+      if (!force && buffer.length > 160) {
+        const cut = buffer.lastIndexOf(" ", 140);
+        if (cut > 40) {
+          queueSentence(buffer.slice(0, cut));
+          buffer = buffer.slice(cut);
+        }
+      }
+      if (force && buffer.trim()) {
+        queueSentence(buffer);
+        buffer = "";
+      }
+    };
     if (api) {
       try {
         const response = await fetch(api + "/api/chat", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ sessionId: sessionId(), text, dialogue: true }),
+          body: JSON.stringify({ sessionId: sessionId(), text, dialogue: true, stream: true }),
         });
-        const body = await response.json();
-        reply = response.ok && body.reply ? body.reply : "I can't reach the desk just now. Try again in a moment.";
+        const type = response.headers.get("content-type") || "";
+        if (!response.ok) {
+          reply = "I can't reach the desk just now. Try again in a moment.";
+        } else if (!type.includes("text/event-stream")) {
+          const body = await response.json();
+          reply = body.reply || "I can't reach the desk just now. Try again in a moment.";
+        } else {
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let pending = "";
+          while (true) {
+            const { done, value } = await reader.read();
+            if (token !== playToken) {
+              reader.cancel();
+              return;
+            }
+            pending += decoder.decode(value || new Uint8Array(), { stream: !done });
+            const parts = pending.split("\n\n");
+            pending = parts.pop() ?? "";
+            for (const part of parts) {
+              const data = part.split("\n").filter((line) => line.startsWith("data:")).map((line) => line.slice(5).trim()).join("");
+              if (!data) continue;
+              let event;
+              try { event = JSON.parse(data); } catch { continue; }
+              if (event.delta) {
+                buffer += event.delta;
+                reply += event.delta;
+                takeSentences(false);
+              }
+              if (event.done && event.reply) reply = event.reply;
+            }
+            if (done) break;
+          }
+          takeSentences(true);
+        }
       } catch {
         reply = "I can't reach the desk just now. Try again in a moment.";
       }
     }
     if (token !== playToken) return;
-    add("bot", reply);
+    if (!reply.trim()) reply = staff;
+    takeSentences(true);
+    if (!queued) queueSentence(reply);
     speakingText = reply;
     lastReply = reply;
+    await chain;
+    if (token !== playToken) return;
     if (theirNumber) deliver(reply);
-    await playReply(reply, token);
+    if (live) {
+      const wait = Math.max(0, (spokenUntil - audioContext().currentTime) * 1000);
+      setTimeout(() => { if (token === playToken && live) listen(); }, wait);
+    }
   }
 
   function listen() {

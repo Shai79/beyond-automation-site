@@ -27,6 +27,9 @@
 .ba-log { list-style: none; margin: 12px; padding: 12px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; background: #f5f8fc; border: 1px solid #122033; border-radius: 14px; }
 .ba-log li { max-width: 85%; padding: 10px 12px; border-radius: 14px; white-space: pre-wrap; }
 .ba-log .bot { background: #fff; border: 1px solid #d7e0ec; }
+.ba-log .bot.is-wait { min-width: 42px; min-height: 18px; }
+.ba-log .bot.is-wait::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #122033; animation: ba-pulse .8s ease-in-out infinite; }
+@keyframes ba-pulse { 50% { opacity: .2; } }
 .ba-log .you { align-self: flex-end; background: #07111f; color: #fff; }
 .ba-form { display: flex; gap: 8px; align-items: flex-end; padding: 10px; border-top: 1px solid #d7e0ec; flex: none; }
 .ba-form textarea { flex: 1; border: 1px solid #122033; border-radius: 12px; resize: none; min-height: 44px; max-height: 120px; padding: 10px 12px; overflow-y: auto; }
