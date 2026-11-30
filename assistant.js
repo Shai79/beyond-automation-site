@@ -9,7 +9,7 @@
     <button type="button" class="ba-greet"><strong>Hello.</strong><span>I can help from here.</span></button>
     <section class="ba-panel" hidden>
       <header class="ba-head">
-        <img src="/assets/logo-mark.png" alt="">
+        <img src="/assets/mark.png" alt="">
         <div><p class="name">Beyond Automation</p><p class="role">Assistant</p></div>
         <button type="button" class="ba-close" aria-label="Close chat">×</button>
       </header>
@@ -26,7 +26,7 @@
       <button type="button" class="ba-min" aria-label="Minimise help"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 10l6 6 6-6"/></svg></button>
       <button type="button" class="ba-icon ba-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.89c-.24.68-1.4 1.25-1.93 1.33-.49.07-1.1.1-1.78-.11-.41-.13-.94-.3-1.62-.59-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.26.64-.38 1.02-.38.26 0 .42.01.6.01.19.01.45-.07.7.54.26.64.88 2.2.96 2.36.08.16.13.35.03.56-.1.21-.15.34-.3.52-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></button>
       <button type="button" class="ba-icon ba-tg" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.5 2.8 11.2c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.3-.5-1.9-1.6-1.4z"/></svg></button>
-      <button type="button" class="ba-launch" aria-expanded="false" aria-label="Open chat"><img src="/assets/logo-mark.png" alt=""></button>
+      <button type="button" class="ba-launch" aria-expanded="false" aria-label="Open chat"><img src="/assets/mark.png" alt=""></button>
     </div>
     <button type="button" class="ba-restore">Help</button>`;
   document.body.append(root);
