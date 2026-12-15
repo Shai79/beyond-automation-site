@@ -4,7 +4,7 @@
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const api = local ? "http://127.0.0.1:8790" : "https://zone-heat-kate-johnny.trycloudflare.com";
   const waLink = "https://wa.me/447446587523";
-  const tgUser = "BeyondAutomationBot";
+  const tgUser = "BeyondAutomationUKBot";
   const tgLink = tgUser ? `https://t.me/${tgUser}` : "";
   const root = document.createElement("div");
   root.className = "ba-assist";
