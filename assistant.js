@@ -4,6 +4,8 @@
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const api = local ? "http://127.0.0.1:8790" : "https://zone-heat-kate-johnny.trycloudflare.com";
   const waLink = "https://wa.me/447446587523";
+  const tgUser = "BeyondAutomationBot";
+  const tgLink = tgUser ? `https://t.me/${tgUser}` : "";
   const root = document.createElement("div");
   root.className = "ba-assist";
   root.innerHTML = `
@@ -17,7 +19,7 @@
       <ol class="ba-log"></ol>
       <div class="ba-channels">
         <a class="ba-whatsapp" href="${waLink}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.89c-.24.68-1.4 1.25-1.93 1.33-.49.07-1.1.1-1.78-.11-.41-.13-.94-.3-1.62-.59-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.26.64-.38 1.02-.38.26 0 .42.01.6.01.19.01.45-.07.7.54.26.64.88 2.2.96 2.36.08.16.13.35.03.56-.1.21-.15.34-.3.52-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>WhatsApp</a>
-        <button type="button" class="ba-telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.5 2.8 11.2c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.3-.5-1.9-1.6-1.4z"/></svg>Telegram</button>
+        <a class="ba-telegram" href="${tgLink}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.5 2.8 11.2c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.3-.5-1.9-1.6-1.4z"/></svg>Telegram</a>
       </div>
       <form class="ba-form">
         <textarea id="ba-message" rows="1" placeholder="Type and press Enter" aria-label="Message"></textarea>
@@ -488,16 +490,12 @@
   root.querySelector(".ba-min").addEventListener("click", () => setMinimised(true));
   root.querySelector(".ba-restore").addEventListener("click", () => setMinimised(false));
   root.querySelector(".ba-wa").addEventListener("click", openWhatsApp);
-  function askTelegram() {
-    setMinimised(false);
-    setOpen(true);
-    askNumber = false;
-    add("bot", "Telegram is next. For now we can keep talking here.");
+  function openTelegram() {
+    window.open(tgLink, "_blank", "noopener");
   }
 
-  root.querySelector(".ba-tg").addEventListener("click", askTelegram);
-  // .ba-whatsapp is a direct wa.me link
-  root.querySelector(".ba-telegram").addEventListener("click", askTelegram);
+  root.querySelector(".ba-tg").addEventListener("click", openTelegram);
+  // .ba-whatsapp / .ba-telegram are direct app links
   if (sessionStorage.getItem("ba-assist-min")) setMinimised(true);
 
   mic.addEventListener("click", () => {
