@@ -39,7 +39,7 @@
 .ba-mic.is-on { background: #e5b869; border-color: #e5b869; }
 .ba-send { background: #07111f; color: #fff; border-color: #07111f; font-weight: 700; }
 .ba-channels { display: flex; gap: 8px; margin: 0 10px 10px; flex: none; }
-.ba-whatsapp, .ba-telegram { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; margin: 0; padding: 10px; border: 0; border-radius: 12px; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.ba-whatsapp, .ba-telegram { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; margin: 0; padding: 10px; border: 0; border-radius: 12px; color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
 .ba-whatsapp { background: #128c7e; }
 .ba-telegram { background: #229ed9; }
 .ba-whatsapp svg, .ba-telegram svg { width: 18px; height: 18px; flex: none; }
