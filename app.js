@@ -406,7 +406,10 @@ function initProjectsCarousel() {
  });
  // Swipe left or right to change project. On touch the track follows the finger, then settles on the next or previous project.
  let startX = null, startY = null, dragging = false, swiped = false;
- const stageScale = () => (root.getBoundingClientRect().width / 1920) || 1;
+ const stageScale = () => {
+  if (document.body.classList.contains('is-home-fluid')) return 1;
+  return (root.getBoundingClientRect().width / 1920) || 1;
+ };
  const releaseDrag = () => {
   dragging = false;
   track.classList.remove('is-dragging');
@@ -773,6 +776,10 @@ animatePath();
 setupGuidedScroll();
 setupHeroIn();
 const HOME_STAGE_WIDTH = 1920;
+const HOME_FLUID_MAX = 1099;
+function homeNeedsFluid() {
+ return window.matchMedia(`(max-width: ${HOME_FLUID_MAX}px)`).matches;
+}
 function fitHomeStage() {
  const stage = document.querySelector('[data-home-stage]');
  const wrap = stage?.parentElement;
@@ -782,10 +789,17 @@ function fitHomeStage() {
   wrap.dataset.noScroll = '1';
   wrap.addEventListener('scroll', () => { wrap.scrollTop = 0; wrap.scrollLeft = 0; });
  }
- const scale = wrap.clientWidth / HOME_STAGE_WIDTH;
- stage.style.transform = `scale(${scale})`;
- const rawH = Math.max(stage.scrollHeight, stage.offsetHeight, 1);
- wrap.style.height = `${Math.ceil(rawH * scale)}px`;
+ const fluid = homeNeedsFluid();
+ document.body.classList.toggle('is-home-fluid', fluid);
+ if (fluid) {
+  stage.style.transform = '';
+  wrap.style.height = '';
+ } else {
+  const scale = wrap.clientWidth / HOME_STAGE_WIDTH;
+  stage.style.transform = `scale(${scale})`;
+  const rawH = Math.max(stage.scrollHeight, stage.offsetHeight, 1);
+  wrap.style.height = `${Math.ceil(rawH * scale)}px`;
+ }
  const photo = stage.querySelector('.services-scene-photo');
  if (photo && !photo.dataset.fitBound) {
   photo.dataset.fitBound = '1';

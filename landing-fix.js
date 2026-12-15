@@ -235,6 +235,13 @@
     const stage = document.querySelector('[data-home-stage]');
     const wrap = stage && stage.parentElement;
     if (!stage || !wrap || !document.body.classList.contains('is-home')) return;
+    const fluid = window.matchMedia('(max-width: 1099px)').matches;
+    document.body.classList.toggle('is-home-fluid', fluid);
+    if (fluid) {
+      stage.style.transform = '';
+      wrap.style.height = '';
+      return;
+    }
     const designW = 1920;
     const scale = wrap.clientWidth / designW;
     stage.style.transform = 'scale(' + scale + ')';

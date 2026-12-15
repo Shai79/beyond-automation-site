@@ -44,7 +44,24 @@
 .ba-telegram { background: #229ed9; }
 .ba-whatsapp svg, .ba-telegram svg { width: 18px; height: 18px; flex: none; }
 @media (max-width: 760px) {
-  .ba-assist { right: 14px; bottom: 14px; }
-  .ba-greet { right: 0; bottom: 248px; max-width: min(260px, calc(100vw - 28px)); }
-  .ba-panel { right: 0; left: auto; width: min(380px, calc(100vw - 28px)); top: auto; bottom: calc(100% + 12px); height: min(480px, calc(100dvh - 300px)); max-height: calc(100dvh - 300px); }
+  .ba-assist { right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  .ba-dock { gap: 8px; }
+  .ba-icon { width: 48px; height: 48px; }
+  .ba-icon svg { width: 24px; height: 24px; }
+  .ba-launch { width: 56px; height: 56px; }
+  .ba-greet { right: 0; bottom: calc(100% + 10px); max-width: min(260px, calc(100vw - 24px)); position: absolute; }
+  .ba-assist.is-open .ba-greet { display: none; }
+  .ba-panel {
+    position: fixed;
+    right: 12px;
+    left: 12px;
+    bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 76px));
+    width: auto;
+    top: max(12px, env(safe-area-inset-top, 0px));
+    height: auto;
+    max-height: none;
+    border-radius: 18px;
+  }
+  .ba-channels { gap: 8px; }
+  .ba-whatsapp, .ba-telegram { min-height: 44px; font-size: .92rem; }
 }
