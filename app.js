@@ -1148,10 +1148,23 @@ function setupSiteChrome() {
  document.querySelectorAll('[data-nav-target]').forEach(btn => btn.addEventListener('click', () => {
   const target = btn.getAttribute('data-nav-target');
   closeMobileDrawer();
-  const section = navSections[target] && document.getElementById(navSections[target]);
-  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const id = navSections[target];
+  const section = id && document.getElementById(id);
+  if (section) {
+   section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+   return;
+  }
+  // Off the home page (e.g. Explainers) — go home and open that section.
+  if (id) location.assign(`/#${id}`);
   else showToast(`“${target}” section will connect below in the full page`);
  }));
+ if (route === '/' && location.hash) {
+  const hashId = location.hash.slice(1);
+  const hashSection = hashId && document.getElementById(hashId);
+  if (hashSection) {
+   requestAnimationFrame(() => hashSection.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+ }
  document.getElementById('selected-projects-link')?.addEventListener('click', () => document.getElementById('selected-projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
  document.getElementById('scroll-explore-btn')?.addEventListener('click', () => document.getElementById('practical-ai')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
  const modal = document.getElementById('consultation-modal');
