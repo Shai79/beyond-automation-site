@@ -1,15 +1,17 @@
 (function () {
-  const staff = "A member of staff will contact you within 24 hours. Is there anything else I can help with?";
-  const greeting = "Hi, I am Beyond's assistant. May I take your name?";
+  let staff = "I'm afraid I don't know that. Would you like a member of staff to contact you back, to book a free call with the team, or to email us at hello@beyond-automation.co.uk?";
+  let greeting = "Hello! Welcome to Beyond Automation. May I please ask who I'm speaking with?";
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-  const api = local ? "http://127.0.0.1:8790" : "https://zone-heat-kate-johnny.trycloudflare.com";
+  const api = local ? "http://127.0.0.1:8790" : "https://foothold-engraver-unmade.ngrok-free.dev";
+  // Free ngrok blocks browser calls without this header (returns an HTML interstitial).
+  const apiHeaders = { "content-type": "application/json", "ngrok-skip-browser-warning": "1" };
   const waLink = "https://wa.me/447446587523";
   const tgUser = "BeyondAutomationUKBot";
   const tgLink = tgUser ? `https://t.me/${tgUser}` : "";
   const root = document.createElement("div");
   root.className = "ba-assist";
   root.innerHTML = `
-    <button type="button" class="ba-greet"><strong>Hi.</strong><span>I am Beyond's assistant. May I take your name?</span></button>
+    <button type="button" class="ba-greet"><strong>Hi.</strong><span class="ba-greet-copy">Welcome to Beyond Automation</span></button>
     <section class="ba-panel" hidden>
       <header class="ba-head">
         <img src="/assets/mark.png" alt="">
@@ -59,6 +61,37 @@
     return item;
   }
 
+  async function loadLines() {
+    if (!api) return;
+    try {
+      const response = await fetch(api + "/api/health", { headers: { "ngrok-skip-browser-warning": "1" } });
+      if (!response.ok) return;
+      const body = await response.json();
+      if (body.nameAskLine) greeting = body.nameAskLine;
+      if (body.staffOptionsLine) staff = body.staffOptionsLine;
+    } catch {
+      /* keep defaults that match Reception catalog */
+    }
+  }
+
+  async function openFromReception() {
+    if (!api) {
+      add("bot", greeting);
+      return;
+    }
+    try {
+      const response = await fetch(api + "/api/chat", {
+        method: "POST",
+        headers: apiHeaders,
+        body: JSON.stringify({ sessionId: sessionId(), open: true }),
+      });
+      const body = response.ok ? await response.json() : {};
+      add("bot", body.reply || greeting);
+    } catch {
+      add("bot", greeting);
+    }
+  }
+
   function setOpen(next) {
     const place = window.scrollY;
     open = next;
@@ -68,10 +101,12 @@
     root.querySelector(".ba-launch").setAttribute("aria-expanded", open ? "true" : "false");
     if (open && !greeted) {
       greeted = true;
-      add("bot", greeting);
+      openFromReception();
     }
     if (!open) closeMic();
   }
+
+  loadLines();
 
   let live = false;
   let speakingText = "";
@@ -215,7 +250,7 @@
   function showWithVoice(sentence, token, onStart) {
     const job = fetch(api + "/api/speak", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: apiHeaders,
       body: JSON.stringify({ text: sentence, provider: "gemini" }),
     });
     return { job, sentence, token, onStart };
@@ -285,7 +320,7 @@
     try {
       const response = await fetch(api + "/api/whatsapp", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: apiHeaders,
         body: JSON.stringify({ phone: theirNumber, text }),
       });
       const body = await response.json();
@@ -356,15 +391,15 @@
       try {
         const response = await fetch(api + "/api/chat", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: apiHeaders,
           body: JSON.stringify({ sessionId: sessionId(), text, dialogue: true, stream: true }),
         });
         const type = response.headers.get("content-type") || "";
         if (!response.ok) {
-          reply = "I can't reach the desk just now. Try again in a moment.";
+          reply = staff;
         } else if (!type.includes("text/event-stream")) {
           const body = await response.json();
-          reply = body.reply || "I can't reach the desk just now. Try again in a moment.";
+          reply = body.reply || staff;
         } else {
           const reader = response.body.getReader();
           const decoder = new TextDecoder();
@@ -395,7 +430,7 @@
           takeSentences(true);
         }
       } catch {
-        reply = "I can't reach the desk just now. Try again in a moment.";
+        reply = staff;
       }
     }
     if (token !== playToken) return;
