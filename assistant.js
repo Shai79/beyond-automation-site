@@ -83,27 +83,48 @@
     return item;
   }
 
+  const bookUrl = "https://beyond-automation.co.uk/book";
+  const mailUrl = "mailto:hello@beyond-automation.co.uk";
+
   function bookingButtonsFromText(text) {
-    const match = String(text || "").match(/https?:\/\/[^\s]*beyond-automation\.co\.uk\/book[^\s]*/i);
-    if (!match) return [];
-    return [{ text: "Book a free consultation", url: match[0].replace(/[.,;:!?)]+$/, "") }];
+    const value = String(text || "");
+    const match = value.match(/https?:\/\/[^\s]*beyond-automation\.co\.uk\/book[^\s]*/i);
+    if (match || /choose a date|earliest I have|free slot on the diary/i.test(value)) {
+      return [
+        { text: "Choose a date", url: match ? match[0].replace(/[.,;:!?)]+$/, "") : bookUrl },
+        { text: "Email us", url: mailUrl },
+      ];
+    }
+    return [];
   }
 
   function linkify(node, text) {
     const value = String(text || "");
-    const parts = value.split(/(https?:\/\/[^\s]+)/g);
-    for (const part of parts) {
-      if (/^https?:\/\//.test(part)) {
-        const a = document.createElement("a");
-        a.href = part.replace(/[.,;:!?)]+$/, "");
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = part.replace(/[.,;:!?)]+$/, "");
-        node.append(a);
-      } else if (part) {
-        node.append(document.createTextNode(part));
+    // Turn “choose a date” / “email us” into hyperlinks, and keep raw URLs clickable.
+    const pattern =
+      /(https?:\/\/[^\s]+)|(\bchoose a date\b)|(\bemail us\b)|(hello@beyond-automation\.co\.uk)/gi;
+    let last = 0;
+    let found;
+    while ((found = pattern.exec(value))) {
+      if (found.index > last) node.append(document.createTextNode(value.slice(last, found.index)));
+      const a = document.createElement("a");
+      a.target = "_blank";
+      a.rel = "noopener";
+      if (found[1]) {
+        a.href = found[1].replace(/[.,;:!?)]+$/, "");
+        a.textContent = found[1].replace(/[.,;:!?)]+$/, "");
+      } else if (/^choose a date$/i.test(found[0])) {
+        a.href = bookUrl;
+        a.textContent = found[0];
+      } else if (/^email us$/i.test(found[0]) || /@/.test(found[0])) {
+        a.href = mailUrl;
+        a.textContent = found[0];
       }
+      a.className = "ba-inline-link";
+      node.append(a);
+      last = found.index + found[0].length;
     }
+    if (last < value.length) node.append(document.createTextNode(value.slice(last)));
   }
 
   async function loadLines() {
