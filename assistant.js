@@ -75,9 +75,9 @@
   function bookingButtonsFromText(text) {
     const value = String(text || "");
     const match = value.match(/https?:\/\/[^\s]*beyond-automation\.co\.uk\/book[^\s]*/i);
-    if (match || /choose a date|earliest I have|free slot on the diary/i.test(value)) {
+    if (match || /choose a (different )?date|earliest I have|free slot on the diary/i.test(value)) {
       return [
-        { text: "Choose a date", url: match ? match[0].replace(/[.,;:!?)]+$/, "") : bookUrl },
+        { text: "Choose a date and time", url: match ? match[0].replace(/[.,;:!?)]+$/, "") : bookUrl },
         { text: "Email us", url: mailUrl },
         { text: "Ask for a call back", action: "callback", message: "call me back" },
       ];
@@ -115,9 +115,9 @@
 
   function linkify(node, text) {
     const value = String(text || "");
-    // Turn “choose a date” / “email us” / “ask for a call back” into links.
+    // Turn booking phrases into links / actions.
     const pattern =
-      /(https?:\/\/[^\s]+)|(\bchoose a date\b)|(\bemail us\b)|(\bask for a call back\b)|(hello@beyond-automation\.co\.uk)/gi;
+      /(https?:\/\/[^\s]+)|(\bchoose a different date and time\b)|(\bchoose a date\b)|(\bemail us\b)|(\bask for a call back\b)|(hello@beyond-automation\.co\.uk)/gi;
     let last = 0;
     let found;
     while ((found = pattern.exec(value))) {
@@ -136,7 +136,7 @@
         if (found[1]) {
           a.href = found[1].replace(/[.,;:!?)]+$/, "");
           a.textContent = found[1].replace(/[.,;:!?)]+$/, "");
-        } else if (/^choose a date$/i.test(found[0])) {
+        } else if (/^choose a (different date and time|date)$/i.test(found[0])) {
           a.href = bookUrl;
           a.textContent = found[0];
         } else if (/^email us$/i.test(found[0]) || /@/.test(found[0])) {

@@ -205,7 +205,7 @@ try {
 const route = location.pathname.replace(/\/$/, '') || '/';
 if (route === '/services') location.replace('/');
 const logo = `<div id="header-emblem-host" class="header-emblem-host" aria-hidden="true"></div>`;
-const header = `<header class="site-header"><div class="site-header-inner"><span class="crosshair site-crosshair site-crosshair-left" aria-hidden="true"></span><span class="crosshair site-crosshair site-crosshair-right" aria-hidden="true"></span><a href="/" class="site-brand" aria-label="Beyond Automation home">${logo}</a><nav class="site-nav" aria-label="Primary navigation"><button type="button" data-nav-target="AI Solutions" class="nav-item">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="nav-item">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="nav-item">Custom Systems</button><button type="button" data-nav-target="Projects" class="nav-item">Projects</button></nav><div class="site-header-actions"><div class="site-clock-wrap"><span class="site-clock-dot"></span><span id="london-time-desktop" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta">Book your free consultation</button><button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="site-menu-toggle"><svg id="icon-hamburger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div><div id="mobile-drawer" class="site-mobile-drawer hidden"><div class="site-mobile-drawer-inner"><button type="button" data-nav-target="AI Solutions" class="site-mobile-link">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="site-mobile-link">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="site-mobile-link">Custom Systems</button><button type="button" data-nav-target="Projects" class="site-mobile-link">Projects</button><div class="site-mobile-meta"><div class="site-clock-wrap site-clock-wrap-mobile"><span class="site-clock-dot"></span><span id="london-time-mobile" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta site-cta-mobile">Book your free consultation</button></div></div></div></header>`;
+const header = `<header class="site-header"><div class="site-header-inner"><span class="crosshair site-crosshair site-crosshair-left" aria-hidden="true"></span><span class="crosshair site-crosshair site-crosshair-right" aria-hidden="true"></span><a href="/" class="site-brand" aria-label="Beyond Automation home">${logo}</a><nav class="site-nav" aria-label="Primary navigation"><button type="button" data-nav-target="AI Solutions" class="nav-item">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="nav-item">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="nav-item">Custom Systems</button><button type="button" data-nav-target="Projects" class="nav-item">Projects</button><a href="/explainers" class="nav-item nav-link"${route === '/explainers' ? ' aria-current="page"' : ''}>Explainers</a></nav><div class="site-header-actions"><div class="site-clock-wrap"><span class="site-clock-dot"></span><span id="london-time-desktop" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta">Book your free consultation</button><button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="site-menu-toggle"><svg id="icon-hamburger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div><div id="mobile-drawer" class="site-mobile-drawer hidden"><div class="site-mobile-drawer-inner"><button type="button" data-nav-target="AI Solutions" class="site-mobile-link">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="site-mobile-link">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="site-mobile-link">Custom Systems</button><button type="button" data-nav-target="Projects" class="site-mobile-link">Projects</button><a href="/explainers" class="site-mobile-link">Explainers</a><div class="site-mobile-meta"><div class="site-clock-wrap site-clock-wrap-mobile"><span class="site-clock-dot"></span><span id="london-time-mobile" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta site-cta-mobile">Book your free consultation</button></div></div></div></header>`;
 const modalUi = `<div id="consultation-modal" class="consult-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div id="modal-backdrop" class="consult-modal-backdrop"></div><div class="consult-modal-panel"><div class="consult-modal-hairline"></div><div class="consult-modal-head"><div><span class="consult-modal-kicker">Free Initial Consultation</span><h2 id="modal-heading">Start with a free conversation</h2><p>Tell us what’s slowing your business down or what you want to build.</p></div><button type="button" id="modal-close-btn" class="consult-modal-close" aria-label="Close consultation modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div><form id="booking-form" class="consult-form"><div><label class="consult-label">Meeting Format</label><div class="consult-format-grid"><button type="button" data-meeting-format="Meet in London" class="format-choice is-active"><span class="format-dot"></span>Meet in London</button><button type="button" data-meeting-format="Meet Online" class="format-choice"><span class="format-dot"></span>Meet Online</button></div></div><div class="consult-grid"><label><span class="consult-label">Name</span><input id="input-name" type="text" required placeholder="Alex Morgan"></label><label><span class="consult-label">Work Email</span><input id="input-email" type="email" required placeholder="alex@company.co.uk"></label></div><label><span class="consult-label">Company</span><input id="input-company" type="text" placeholder="Company or organisation name"></label><label><span class="consult-label">Project Brief</span><textarea id="input-goal" rows="3" placeholder="e.g. Voice AI agent for bookings, building a rapid POC, or custom CRM automation..."></textarea></label><div class="consult-form-row"><span class="consult-note">Preview only. No email is sent from this modal.</span><button type="submit" class="consult-submit">Preview this enquiry<span>→</span></button></div></form><div id="booking-confirmation" class="consult-confirmation hidden"><div class="consult-confirmation-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div><span class="consult-modal-kicker">Preview only</span><h3>Nothing has been sent</h3><p id="confirmation-details">This form does not send messages yet and no booking has been made. Please use the Contact page to get in touch.</p></div><button type="button" id="modal-done-btn" class="consult-done">Close</button></div></div></div><div id="nav-toast" class="nav-toast"><div class="nav-toast-inner"><span class="nav-toast-dot"></span><span id="nav-toast-text" aria-live="polite"></span></div></div>`;
 const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Beyond Automation home"><span>Beyond<br>Automation</span></a><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>© ${new Date().getFullYear()} Beyond Automation.</p></div></footer>`;
 const cta = `<section class="container"><div class="cta-strip">${icon('calendar')}<div><h2>Let’s explore what automation can do for your business.</h2><p>Start with a free 30-minute phone call. No obligation.</p></div><a class="button" href="/book">Book a Consultation</a></div></section>`;
@@ -765,11 +765,98 @@ function legal(type) {
  const [title,body]=content[type];
  return `${hero('BEYOND AUTOMATION',title,'Website and consultation information')}<section class="section container prose"><p class="small-copy">Updated 25 November 2026</p>${body}<p><a class="button" href="/contact">Contact us</a></p></section>`;
 }
-const pages = {'/':home,'/services':home,'/case-study':caseStudy,'/about':about,'/contact':contact,'/book':booking,'/privacy':()=>legal('privacy'),'/terms':()=>legal('terms'),'/cookies':()=>legal('cookies')};
-const titles = {'/':'Practical AI for your business','/case-study':'Case study','/about':'About us','/contact':'Contact us','/book':'Book a free consultation','/privacy':'Privacy information','/terms':'Terms and conditions','/cookies':'Cookies and browser storage'};
+function explainersPage() {
+  return `<section class="top-hero case-hero explainer-hero">
+  <div class="hero-field" aria-hidden="true"></div>
+  <div class="hero-emblem-art" aria-hidden="true"><div id="hero-emblem-host"></div></div>
+  <div class="wide case-hero-inner"><div>
+    <p class="eyebrow">EXPLAINERS</p>
+    <h1>Examples Of Products We Can Build For Your Business</h1>
+  </div></div>
+</section>
+<section class="section container explainer-section" aria-label="Product example films">
+  <div class="explainer-player" id="explainer-player">
+    <ol class="explainer-list" id="explainer-list" aria-label="Explainer episodes"></ol>
+    <div class="explainer-stage">
+      <video id="explainer-video" controls playsinline preload="metadata" poster=""></video>
+      <div class="explainer-now">
+        <p class="explainer-day" id="explainer-day"></p>
+        <h3 id="explainer-title"></h3>
+        <p id="explainer-purpose"></p>
+      </div>
+    </div>
+  </div>
+  <p class="explainer-grow" id="explainer-count" role="status"></p>
+</section>${cta}`;
+}
+async function mountExplainerPlayer() {
+  const listEl = document.getElementById('explainer-list');
+  const video = document.getElementById('explainer-video');
+  if (!listEl || !video) return;
+  let episodes = [];
+  try {
+    const data = await (await fetch('/assets/explainers/videos.json', { cache: 'no-store' })).json();
+    if (Array.isArray(data)) episodes = data.slice().sort((a, b) => Number(a.number) - Number(b.number));
+  } catch {
+    listEl.innerHTML = '<li class="explainer-empty">Explainers are unavailable just now.</li>';
+    return;
+  }
+  if (!episodes.length) {
+    listEl.innerHTML = '<li class="explainer-empty">No explainers published yet.</li>';
+    return;
+  }
+  const dayEl = document.getElementById('explainer-day');
+  const titleEl = document.getElementById('explainer-title');
+  const purposeEl = document.getElementById('explainer-purpose');
+  const countEl = document.getElementById('explainer-count');
+  if (countEl) countEl.textContent = `${episodes.length} example${episodes.length === 1 ? '' : 's'} so far. More are added as they are ready.`;
+
+  const select = (index, { autoplay = false } = {}) => {
+    const item = episodes[index];
+    if (!item) return;
+    const slug = String(item.slug || '');
+    const src = `/assets/explainers/${slug}.mp4`;
+    const poster = `/assets/explainers/${slug}.jpg`;
+    listEl.querySelectorAll('[aria-current]').forEach((node) => node.removeAttribute('aria-current'));
+    const active = listEl.querySelector(`[data-index="${index}"]`);
+    if (active) active.setAttribute('aria-current', 'true');
+    if (dayEl) dayEl.textContent = item.category || 'Product example';
+    if (titleEl) titleEl.textContent = item.name || slug;
+    if (purposeEl) purposeEl.textContent = item.purpose || item.hook || '';
+    if (video.dataset.slug !== slug) {
+      video.poster = poster;
+      video.src = src;
+      video.dataset.slug = slug;
+      video.load();
+    }
+    if (autoplay) {
+      const play = video.play();
+      if (play && typeof play.catch === 'function') play.catch(() => {});
+    }
+  };
+
+  listEl.innerHTML = episodes.map((item, index) => {
+    return `<li><button type="button" class="explainer-item" data-index="${index}" data-slug="${esc(item.slug)}"><span class="explainer-num">${esc(item.category || 'Example')}</span><span class="explainer-item-copy"><strong>${esc(item.name)}</strong><small>${esc(item.hook || item.purpose || '')}</small></span></button></li>`;
+  }).join('');
+
+  listEl.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-index]');
+    if (!btn) return;
+    select(Number(btn.dataset.index), { autoplay: true });
+  });
+  video.addEventListener('ended', () => {
+    const current = Number(listEl.querySelector('[aria-current]')?.dataset.index || 0);
+    if (current < episodes.length - 1) select(current + 1, { autoplay: true });
+  });
+  select(0);
+}
+const pages = {'/':home,'/services':home,'/case-study':caseStudy,'/about':about,'/contact':contact,'/book':booking,'/explainers':explainersPage,'/privacy':()=>legal('privacy'),'/terms':()=>legal('terms'),'/cookies':()=>legal('cookies')};
+const titles = {'/':'Practical AI for your business','/case-study':'Case study','/about':'About us','/contact':'Contact us','/book':'Book a free consultation','/explainers':'Explainers','/privacy':'Privacy information','/terms':'Terms and conditions','/cookies':'Cookies and browser storage'};
 document.title = `${titles[route] || 'Page not found'} | Beyond Automation`;
 document.body.classList.toggle('is-home', route === '/');
+document.body.classList.toggle('is-explainers', route === '/explainers');
 $('#app').innerHTML = header + `<main id="main">${(pages[route] || (()=>hero('PAGE NOT FOUND','Let’s get you back on track.','', '<a class="button" href="/">Go home</a>')))()}</main>` + modalUi + footer;
+if (route === '/explainers') mountExplainerPlayer();
 $('#clear-questionnaire')?.addEventListener('click',()=>{try{sessionStorage.removeItem('beyond-questionnaire');$('#storage-status').textContent='Your saved questionnaire has been cleared.';}catch{$('#storage-status').textContent='Please clear this site’s storage in your browser settings.'}});
 drawHomeMark();
 animatePath();
@@ -929,7 +1016,7 @@ function setupSiteChrome() {
  const ticks = buildDialTicks(DIAL_CX, DIAL_CY, 64.5, 67.2, 70.0, 72);
  let gearMasterEl = null, gearUpperEl = null, gearLowerEl = null, arcOuterEl = null, arcInnerEl = null;
  if (emblemHost) {
-  emblemHost.innerHTML = '<img class="header-emblem-img" src="/assets/mark.png?v=7" width="68" height="68" alt="">';
+  emblemHost.innerHTML = '<img class="header-emblem-img" src="/assets/mark.png?v=7" width="44" height="44" alt="">';
   gearMasterEl = document.getElementById('hdr-gear-master');
   gearUpperEl = document.getElementById('hdr-gear-upper');
   gearLowerEl = document.getElementById('hdr-gear-lower');

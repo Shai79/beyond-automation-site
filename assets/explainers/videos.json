@@ -1,0 +1,106 @@
+[
+  {
+    "number": 1,
+    "slug": "01-invoice-chaser",
+    "name": "Invoice Chaser",
+    "category": "Finance",
+    "hook": "Still chasing late invoices by hand?",
+    "purpose": "An AI agent that follows up unpaid invoices for you: politely, on time, every time."
+  },
+  {
+    "number": 2,
+    "slug": "02-lead-scorer",
+    "name": "Lead Scorer",
+    "category": "Sales",
+    "hook": "Which new enquiry should you call first?",
+    "purpose": "An AI agent that reads every new enquiry and tells you who's worth calling now."
+  },
+  {
+    "number": 3,
+    "slug": "03-call-prepper",
+    "name": "Call Prepper",
+    "category": "Sales",
+    "hook": "Going into sales calls without a plan?",
+    "purpose": "An AI agent that briefs you before every call, so you walk in knowing what matters."
+  },
+  {
+    "number": 4,
+    "slug": "04-follow-up-writer",
+    "name": "Follow-up Writer",
+    "category": "Sales",
+    "hook": "Great call. Did anyone follow it up?",
+    "purpose": "An AI agent that writes the follow-up after every call, so no warm lead goes cold."
+  },
+  {
+    "number": 5,
+    "slug": "05-post-repurposer",
+    "name": "Post Repurposer",
+    "category": "Content",
+    "hook": "One idea. Five channels. No time?",
+    "purpose": "An AI agent that turns one idea into ready-to-post content for every channel."
+  },
+  {
+    "number": 6,
+    "slug": "06-inbox-sorter",
+    "name": "Inbox Sorter",
+    "category": "Operations",
+    "hook": "Reading every email to find the one that matters?",
+    "purpose": "An AI agent that reads your inbox first and shows you only what needs you."
+  },
+  {
+    "number": 7,
+    "slug": "07-spend-tracker",
+    "name": "Spend Tracker",
+    "category": "Finance",
+    "hook": "Paying for things nobody uses?",
+    "purpose": "An AI agent that watches what your business spends and flags the waste."
+  },
+  {
+    "number": 8,
+    "slug": "08-competitor-scanner",
+    "name": "Competitor Scanner",
+    "category": "Marketing",
+    "hook": "What did your competitors change this week?",
+    "purpose": "An AI agent that keeps an eye on your competitors, so you don't have to."
+  },
+  {
+    "number": 9,
+    "slug": "09-sop-writer",
+    "name": "SOP Writer",
+    "category": "Operations",
+    "hook": "Is 'how we do it' only in your head?",
+    "purpose": "An AI agent that turns how you work into clear, step-by-step procedures anyone can follow."
+  },
+  {
+    "number": 10,
+    "slug": "10-angle-finder",
+    "name": "Angle Finder",
+    "category": "Marketing",
+    "hook": "Do you know why customers pick you?",
+    "purpose": "An AI agent that reads your reviews and enquiries and finds the selling angle your customers already use."
+  },
+  {
+    "number": 11,
+    "slug": "11-newsletter-writer",
+    "name": "Newsletter Writer",
+    "category": "Content",
+    "hook": "Another week, still no newsletter?",
+    "purpose": "An AI agent that drafts the subject, preview and body from one topic, so you can send it yourself."
+  },
+  {
+    "number": 12,
+    "slug": "12-runway-estimator",
+    "name": "Runway Estimator",
+    "category": "Finance",
+    "hook": "How many months of cash do you really have?",
+    "purpose": "An AI agent that estimates runway from the cash and monthly numbers you already keep."
+  },
+  {
+    "number": 13,
+    "slug": "13-proposal-writer",
+    "name": "Proposal Writer",
+    "category": "Sales",
+    "hook": "Still writing proposals from a blank page?",
+    "purpose": "An AI agent that turns your notes into a clear proposal draft you can check and send."
+  }
+]
