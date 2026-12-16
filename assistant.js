@@ -52,13 +52,58 @@
   let generation = 0;
   let heard = "";
 
-  function add(role, text) {
+  function add(role, text, buttons) {
     const item = document.createElement("li");
     item.className = role;
-    item.textContent = text;
+    if (role === "bot") {
+      const copy = document.createElement("div");
+      copy.className = "ba-copy";
+      linkify(copy, text);
+      item.append(copy);
+      const actions = Array.isArray(buttons) ? buttons : bookingButtonsFromText(text);
+      if (actions.length) {
+        const row = document.createElement("div");
+        row.className = "ba-actions";
+        for (const action of actions) {
+          const a = document.createElement("a");
+          a.className = "ba-book-btn";
+          a.href = action.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = action.text || "Book a free consultation";
+          row.append(a);
+        }
+        item.append(row);
+      }
+    } else {
+      item.textContent = text;
+    }
     log.append(item);
     log.scrollTop = log.scrollHeight;
     return item;
+  }
+
+  function bookingButtonsFromText(text) {
+    const match = String(text || "").match(/https?:\/\/[^\s]*beyond-automation\.co\.uk\/book[^\s]*/i);
+    if (!match) return [];
+    return [{ text: "Book a free consultation", url: match[0].replace(/[.,;:!?)]+$/, "") }];
+  }
+
+  function linkify(node, text) {
+    const value = String(text || "");
+    const parts = value.split(/(https?:\/\/[^\s]+)/g);
+    for (const part of parts) {
+      if (/^https?:\/\//.test(part)) {
+        const a = document.createElement("a");
+        a.href = part.replace(/[.,;:!?)]+$/, "");
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = part.replace(/[.,;:!?)]+$/, "");
+        node.append(a);
+      } else if (part) {
+        node.append(document.createTextNode(part));
+      }
+    }
   }
 
   async function loadLines() {
@@ -351,13 +396,15 @@
     const item = add("bot", "");
     item.classList.add("is-wait");
     let reply = "";
+    let replyButtons = [];
     let buffer = "";
     let queued = false;
     let chain = Promise.resolve();
     const reveal = (sentence) => {
       if (token !== playToken) return;
       item.classList.remove("is-wait");
-      item.textContent = `${item.textContent}${item.textContent ? " " : ""}${sentence.trim()}`;
+      const copy = item.querySelector(".ba-copy") || item;
+      copy.textContent = `${copy.textContent}${copy.textContent ? " " : ""}${sentence.trim()}`;
       log.scrollTop = log.scrollHeight;
     };
     const queueSentence = (sentence) => {
@@ -423,7 +470,10 @@
                 reply += event.delta;
                 takeSentences(false);
               }
-              if (event.done && event.reply) reply = event.reply;
+              if (event.done && event.reply) {
+                reply = event.reply;
+                if (Array.isArray(event.buttons)) replyButtons = event.buttons;
+              }
             }
             if (done) break;
           }
@@ -437,6 +487,27 @@
     if (!reply.trim()) reply = staff;
     takeSentences(true);
     if (!queued) queueSentence(reply);
+    // Final render: clickable links + booking button when present.
+    item.replaceChildren();
+    const copy = document.createElement("div");
+    copy.className = "ba-copy";
+    linkify(copy, reply);
+    item.append(copy);
+    const actions = replyButtons.length ? replyButtons : bookingButtonsFromText(reply);
+    if (actions.length) {
+      const row = document.createElement("div");
+      row.className = "ba-actions";
+      for (const action of actions) {
+        const a = document.createElement("a");
+        a.className = "ba-book-btn";
+        a.href = action.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = action.text || "Book a free consultation";
+        row.append(a);
+      }
+      item.append(row);
+    }
     speakingText = reply;
     lastReply = reply;
     await chain;
