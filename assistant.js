@@ -164,16 +164,17 @@
   let askNumber = false;
   let lastReply = "";
   let whatsappTold = false;
-  let theirNumber = sessionStorage.getItem("ba-their-whatsapp") || "";
+  // Casual website visitors are not remembered across refresh. Only Reception
+  // keeps lasting identity after someone becomes a client (booking / call-back).
+  sessionStorage.removeItem("ba-assistant");
+  let theirNumber = "";
+  sessionStorage.removeItem("ba-their-whatsapp");
   const playing = [];
+  let liveSessionId = "";
 
   function sessionId() {
-    let value = sessionStorage.getItem("ba-assistant");
-    if (!value) {
-      value = crypto.randomUUID();
-      sessionStorage.setItem("ba-assistant", value);
-    }
-    return value;
+    if (!liveSessionId) liveSessionId = crypto.randomUUID();
+    return liveSessionId;
   }
 
   function audioContext() {
@@ -381,7 +382,7 @@
     if (askNumber && number) {
       askNumber = false;
       theirNumber = number;
-      sessionStorage.setItem("ba-their-whatsapp", number);
+      theirNumber = number;
       add("you", number);
       await deliver(lastReply || "Beyond Automation will send answers to this number.");
       return;
