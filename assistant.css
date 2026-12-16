@@ -30,8 +30,9 @@
 .ba-log .bot.is-wait { min-width: 42px; min-height: 18px; }
 .ba-log .bot.is-wait::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #122033; animation: ba-pulse .8s ease-in-out infinite; }
 .ba-log .ba-copy a, .ba-log .ba-inline-link { color: #0b5fff; text-decoration: underline; word-break: break-word; }
+.ba-log .ba-inline-action { display: inline; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: inherit; }
 .ba-log .ba-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-.ba-log .ba-book-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; background: #07111f; color: #fff; text-decoration: none; font: 600 13px/1.2 ui-sans-serif, system-ui, sans-serif; }
+.ba-log .ba-book-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; background: #07111f; color: #fff; text-decoration: none; border: 0; cursor: pointer; font: 600 13px/1.2 ui-sans-serif, system-ui, sans-serif; }
 .ba-log .ba-book-btn:hover { background: #122033; }
 @keyframes ba-pulse { 50% { opacity: .2; } }
 .ba-log .you { align-self: flex-end; background: #07111f; color: #fff; }

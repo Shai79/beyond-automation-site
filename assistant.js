@@ -60,21 +60,7 @@
       copy.className = "ba-copy";
       linkify(copy, text);
       item.append(copy);
-      const actions = Array.isArray(buttons) ? buttons : bookingButtonsFromText(text);
-      if (actions.length) {
-        const row = document.createElement("div");
-        row.className = "ba-actions";
-        for (const action of actions) {
-          const a = document.createElement("a");
-          a.className = "ba-book-btn";
-          a.href = action.url;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.textContent = action.text || "Book a free consultation";
-          row.append(a);
-        }
-        item.append(row);
-      }
+      appendActionButtons(item, Array.isArray(buttons) ? buttons : bookingButtonsFromText(text));
     } else {
       item.textContent = text;
     }
@@ -93,35 +79,73 @@
       return [
         { text: "Choose a date", url: match ? match[0].replace(/[.,;:!?)]+$/, "") : bookUrl },
         { text: "Email us", url: mailUrl },
+        { text: "Ask for a call back", action: "callback", message: "call me back" },
       ];
     }
     return [];
   }
 
+  function appendActionButtons(item, actions) {
+    if (!actions.length) return;
+    const row = document.createElement("div");
+    row.className = "ba-actions";
+    for (const action of actions) {
+      if (action.url) {
+        const a = document.createElement("a");
+        a.className = "ba-book-btn";
+        a.href = action.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = action.text || "Open link";
+        row.append(a);
+      } else {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ba-book-btn";
+        btn.textContent = action.text || "Ask for a call back";
+        btn.addEventListener("click", () => {
+          const message = String(action.message || "call me back").trim();
+          if (message) say(message);
+        });
+        row.append(btn);
+      }
+    }
+    item.append(row);
+  }
+
   function linkify(node, text) {
     const value = String(text || "");
-    // Turn “choose a date” / “email us” into hyperlinks, and keep raw URLs clickable.
+    // Turn “choose a date” / “email us” / “ask for a call back” into links.
     const pattern =
-      /(https?:\/\/[^\s]+)|(\bchoose a date\b)|(\bemail us\b)|(hello@beyond-automation\.co\.uk)/gi;
+      /(https?:\/\/[^\s]+)|(\bchoose a date\b)|(\bemail us\b)|(\bask for a call back\b)|(hello@beyond-automation\.co\.uk)/gi;
     let last = 0;
     let found;
     while ((found = pattern.exec(value))) {
       if (found.index > last) node.append(document.createTextNode(value.slice(last, found.index)));
-      const a = document.createElement("a");
-      a.target = "_blank";
-      a.rel = "noopener";
-      if (found[1]) {
-        a.href = found[1].replace(/[.,;:!?)]+$/, "");
-        a.textContent = found[1].replace(/[.,;:!?)]+$/, "");
-      } else if (/^choose a date$/i.test(found[0])) {
-        a.href = bookUrl;
-        a.textContent = found[0];
-      } else if (/^email us$/i.test(found[0]) || /@/.test(found[0])) {
-        a.href = mailUrl;
-        a.textContent = found[0];
+      if (/^ask for a call back$/i.test(found[0])) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ba-inline-link ba-inline-action";
+        btn.textContent = found[0];
+        btn.addEventListener("click", () => say("call me back"));
+        node.append(btn);
+      } else {
+        const a = document.createElement("a");
+        a.target = "_blank";
+        a.rel = "noopener";
+        if (found[1]) {
+          a.href = found[1].replace(/[.,;:!?)]+$/, "");
+          a.textContent = found[1].replace(/[.,;:!?)]+$/, "");
+        } else if (/^choose a date$/i.test(found[0])) {
+          a.href = bookUrl;
+          a.textContent = found[0];
+        } else if (/^email us$/i.test(found[0]) || /@/.test(found[0])) {
+          a.href = mailUrl;
+          a.textContent = found[0];
+        }
+        a.className = "ba-inline-link";
+        node.append(a);
       }
-      a.className = "ba-inline-link";
-      node.append(a);
       last = found.index + found[0].length;
     }
     if (last < value.length) node.append(document.createTextNode(value.slice(last)));
@@ -509,27 +533,13 @@
     if (!reply.trim()) reply = staff;
     takeSentences(true);
     if (!queued) queueSentence(reply);
-    // Final render: clickable links + booking button when present.
+    // Final render: clickable links + booking buttons when present.
     item.replaceChildren();
     const copy = document.createElement("div");
     copy.className = "ba-copy";
     linkify(copy, reply);
     item.append(copy);
-    const actions = replyButtons.length ? replyButtons : bookingButtonsFromText(reply);
-    if (actions.length) {
-      const row = document.createElement("div");
-      row.className = "ba-actions";
-      for (const action of actions) {
-        const a = document.createElement("a");
-        a.className = "ba-book-btn";
-        a.href = action.url;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = action.text || "Book a free consultation";
-        row.append(a);
-      }
-      item.append(row);
-    }
+    appendActionButtons(item, replyButtons.length ? replyButtons : bookingButtonsFromText(reply));
     speakingText = reply;
     lastReply = reply;
     await chain;
