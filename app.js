@@ -207,7 +207,7 @@ if (route === '/services') location.replace('/');
 const logo = `<div id="header-emblem-host" class="header-emblem-host" aria-hidden="true"></div>`;
 const header = `<header class="site-header"><div class="site-header-inner"><span class="crosshair site-crosshair site-crosshair-left" aria-hidden="true"></span><span class="crosshair site-crosshair site-crosshair-right" aria-hidden="true"></span><a href="/" class="site-brand" aria-label="Beyond Automation home">${logo}</a><nav class="site-nav" aria-label="Primary navigation"><button type="button" data-nav-target="AI Solutions" class="nav-item">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="nav-item">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="nav-item">Custom Systems</button><button type="button" data-nav-target="Projects" class="nav-item">Projects</button><a href="/explainers" class="nav-item nav-link"${route === '/explainers' ? ' aria-current="page"' : ''}>Explainers</a></nav><div class="site-header-actions"><div class="site-clock-wrap"><span class="site-clock-dot"></span><span id="london-time-desktop" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta">Book your free consultation</button><button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="site-menu-toggle"><svg id="icon-hamburger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div><div id="mobile-drawer" class="site-mobile-drawer hidden"><div class="site-mobile-drawer-inner"><button type="button" data-nav-target="AI Solutions" class="site-mobile-link">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="site-mobile-link">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="site-mobile-link">Custom Systems</button><button type="button" data-nav-target="Projects" class="site-mobile-link">Projects</button><a href="/explainers" class="site-mobile-link">Explainers</a><div class="site-mobile-meta"><div class="site-clock-wrap site-clock-wrap-mobile"><span class="site-clock-dot"></span><span id="london-time-mobile" class="site-clock">LDN --:--:-- GMT</span></div><button type="button" data-open-modal="true" class="site-cta site-cta-mobile">Book your free consultation</button></div></div></div></header>`;
 const modalUi = `<div id="consultation-modal" class="consult-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div id="modal-backdrop" class="consult-modal-backdrop"></div><div class="consult-modal-panel"><div class="consult-modal-hairline"></div><div class="consult-modal-head"><div><span class="consult-modal-kicker">Free Initial Consultation</span><h2 id="modal-heading">Start with a free conversation</h2><p>Tell us what’s slowing your business down or what you want to build.</p></div><button type="button" id="modal-close-btn" class="consult-modal-close" aria-label="Close consultation modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div><form id="booking-form" class="consult-form"><div><label class="consult-label">Meeting Format</label><div class="consult-format-grid"><button type="button" data-meeting-format="Meet in London" class="format-choice is-active"><span class="format-dot"></span>Meet in London</button><button type="button" data-meeting-format="Meet Online" class="format-choice"><span class="format-dot"></span>Meet Online</button></div></div><div class="consult-grid"><label><span class="consult-label">Name</span><input id="input-name" type="text" required placeholder="Alex Morgan"></label><label><span class="consult-label">Work Email</span><input id="input-email" type="email" required placeholder="alex@company.co.uk"></label></div><label><span class="consult-label">Company</span><input id="input-company" type="text" placeholder="Company or organisation name"></label><label><span class="consult-label">Project Brief</span><textarea id="input-goal" rows="3" placeholder="e.g. Voice AI agent for bookings, building a rapid POC, or custom CRM automation..."></textarea></label><div class="consult-form-row"><span class="consult-note">Preview only. No email is sent from this modal.</span><button type="submit" class="consult-submit">Preview this enquiry<span>→</span></button></div></form><div id="booking-confirmation" class="consult-confirmation hidden"><div class="consult-confirmation-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div><span class="consult-modal-kicker">Preview only</span><h3>Nothing has been sent</h3><p id="confirmation-details">This form does not send messages yet and no booking has been made. Please use the Contact page to get in touch.</p></div><button type="button" id="modal-done-btn" class="consult-done">Close</button></div></div></div><div id="nav-toast" class="nav-toast"><div class="nav-toast-inner"><span class="nav-toast-dot"></span><span id="nav-toast-text" aria-live="polite"></span></div></div>`;
-const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Beyond Automation home"><span>Beyond<br>Automation</span></a><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>© ${new Date().getFullYear()} Beyond Automation.</p></div></footer>`;
+const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Beyond Automation home"><span>Beyond<br>Automation</span></a><div class="footer-links"><a href="/sign-shops">Sign shops</a><a href="/salon-booking">Salons</a><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>© ${new Date().getFullYear()} Beyond Automation, part of <a href="https://beyondreel.ai/">BeyondReel</a>.</p></div></footer>`;
 const cta = `<section class="container"><div class="cta-strip">${icon('calendar')}<div><h2>Let’s explore what automation can do for your business.</h2><p>Start with a free 30-minute phone call. No obligation.</p></div><a class="button" href="/book">Book a Consultation</a></div></section>`;
 const wave = `<div class="wave-art" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="wave w${i}"></i>`).join('')}</div>`;
 const hero = (eyebrow, title, text, extra='') => `<section class="page-hero">${wave}<div class="container"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1>${text ? `<p class="hero-copy">${text}</p>` : ''}${extra}</div></section>`;
@@ -850,12 +850,58 @@ async function mountExplainerPlayer() {
   });
   select(0);
 }
-const pages = {'/':home,'/services':home,'/case-study':caseStudy,'/about':about,'/contact':contact,'/book':booking,'/explainers':explainersPage,'/privacy':()=>legal('privacy'),'/terms':()=>legal('terms'),'/cookies':()=>legal('cookies')};
-const titles = {'/':'Practical AI for your business','/case-study':'Case study','/about':'About us','/contact':'Contact us','/book':'Book a free consultation','/explainers':'Explainers','/privacy':'Privacy information','/terms':'Terms and conditions','/cookies':'Cookies and browser storage'};
+// Pages for one kind of business. Only describe what exists or what we can build; never invent results or customers.
+const tradePage = ({eyebrow, title, intro, sections, faqs}) => `${topHero(eyebrow, title, intro, buttons)}<section class="section container prose">${sections.map(([heading, body]) => `<h2>${heading}</h2>${Array.isArray(body) ? `<ul>${body.map(line => `<li>${line}</li>`).join('')}</ul>` : `<p>${body}</p>`}`).join('')}<h2>Common questions</h2>${faqs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>${cta}`;
+const signShops = () => tradePage({
+ eyebrow: 'FOR SIGN AND PRINT SHOPS',
+ title: 'Quotes and invoices <span>for UK sign shops.</span>',
+ intro: 'One simple tool that takes a job from quote to approval to invoice, without typing it all twice.',
+ sections: [
+  ['What it does', [
+   'Write a quote with your own descriptions, quantities and prices.',
+   'Send your customer a link, so they can approve the quote online.',
+   'Follow each job through your shop, with private notes only your team can see.',
+   'Turn the approved quote into an invoice, with VAT worked out line by line.',
+   'See which invoices are due or late, with a reminder email ready for you to check and send.'
+  ]],
+  ['You stay in control', 'You set every price and press send on every email. Once an invoice is issued it can’t be changed by accident, and invoice numbers never repeat.'],
+  ['Who it is for', 'Small sign makers, print shops and vehicle graphics businesses that write quotes in Word, Excel or WhatsApp, then type them out again as invoices.']
+ ],
+ faqs: [
+  ['How much does it cost?', 'Tell us how your shop works and we’ll give you a clear price before you decide anything. The first call is free.'],
+  ['Does it work if I’m not VAT-registered?', 'Yes. UK shops can choose “not VAT-registered” and invoices are set out without VAT.'],
+  ['Can I see it before I decide?', 'Yes. On a free 30-minute call we can go through one of your own jobs, from quote to invoice.'],
+  ['Can it be changed to suit my shop?', 'Yes. We build software, so we can adapt it to the way you already work.']
+ ]
+});
+const salonBooking = () => tradePage({
+ eyebrow: 'FOR SALONS, SPAS AND CLINICS',
+ title: 'Booking automation <span>for London salons.</span>',
+ intro: 'We build assistants that answer calls and WhatsApp messages and book appointments while your team is with clients.',
+ sections: [
+  ['What we can build for you', [
+   'A voice assistant that answers calls and books or moves appointments.',
+   'A WhatsApp assistant that offers your free times and confirms the booking.',
+   'Reminders before each appointment, to help reduce no-shows.',
+   'A connection to the booking system you already use, where it allows one.'
+  ]],
+  ['An example from our work', 'A Thai massage business in London with 10 treatment rooms had many customers who preferred to book by phone or WhatsApp. We built a voice bot and a WhatsApp chatbot that connect directly to its booking system. <a href="/#selected-projects">See our projects</a>.'],
+  ['When something is unusual', 'If the assistant isn’t sure, it passes the conversation to a person in your team instead of guessing.']
+ ],
+ faqs: [
+  ['How much does it cost?', 'It depends on your booking system and how many calls and messages you get. We give you a clear quote before any paid work starts. The first call is free.'],
+  ['Do I have to change my booking system?', 'Usually not. We check first whether your current system can be connected.'],
+  ['Can customers still speak to a person?', 'Yes. You decide when a call or message should go to your team.'],
+  ['Do you visit in person?', 'Yes, we can meet in London or online.']
+ ]
+});
+const pages = {'/':home,'/sign-shops':signShops,'/salon-booking':salonBooking,'/services':home,'/case-study':caseStudy,'/about':about,'/contact':contact,'/book':booking,'/explainers':explainersPage,'/privacy':()=>legal('privacy'),'/terms':()=>legal('terms'),'/cookies':()=>legal('cookies')};
+const titles = {'/':'Practical AI for your business','/sign-shops':'Quote and invoice tool for UK sign shops','/salon-booking':'Booking automation for London salons','/case-study':'Case study','/about':'About us','/contact':'Contact us','/book':'Book a free consultation','/explainers':'Explainers','/privacy':'Privacy information','/terms':'Terms and conditions','/cookies':'Cookies and browser storage'};
 document.title = `${titles[route] || 'Page not found'} | Beyond Automation`;
 document.body.classList.toggle('is-home', route === '/');
 document.body.classList.toggle('is-explainers', route === '/explainers');
 $('#app').innerHTML = header + `<main id="main">${(pages[route] || (()=>hero('PAGE NOT FOUND','Let’s get you back on track.','', '<a class="button" href="/">Go home</a>')))()}</main>` + modalUi + footer;
+$('#app').removeAttribute('data-static');
 if (route === '/explainers') mountExplainerPlayer();
 $('#clear-questionnaire')?.addEventListener('click',()=>{try{sessionStorage.removeItem('beyond-questionnaire');$('#storage-status').textContent='Your saved questionnaire has been cleared.';}catch{$('#storage-status').textContent='Please clear this site’s storage in your browser settings.'}});
 drawHomeMark();
@@ -1176,6 +1222,11 @@ function setupSiteChrome() {
  const confirmationDetails = document.getElementById('confirmation-details');
  const formatButtons = [...document.querySelectorAll('.format-choice')];
  let chosenFormat = 'Meet in London';
+ // On the public site the consultation form opens the visitor's email app, like the Contact page.
+ const consultNote = document.querySelector('.consult-note');
+ if (consultNote) consultNote.textContent = config.launch ? 'This opens your email app. Nothing is sent until you press Send there.' : 'Preview only. No email is sent from this modal.';
+ const consultSubmit = document.querySelector('.consult-submit');
+ if (consultSubmit && config.launch) consultSubmit.innerHTML = 'Send this enquiry<span>→</span>';
  function openModal() {
   if (!modal) return;
   closeMobileDrawer();
@@ -1203,9 +1254,22 @@ function setupSiteChrome() {
  bookingForm?.addEventListener('submit', e => {
   e.preventDefault();
   const name = document.getElementById('input-name')?.value.trim() || 'there';
+  const email = document.getElementById('input-email')?.value.trim();
   const companyRaw = document.getElementById('input-company')?.value.trim();
+  const goal = document.getElementById('input-goal')?.value.trim();
   const company = companyRaw ? ` from ${companyRaw}` : '';
-  if (confirmationDetails) confirmationDetails.textContent = `Thanks, ${name}${company}. This form does not send messages yet, nothing was saved and no booking was made. Please use the Contact page to get in touch.`;
+  if (config.launch) {
+   const lines = ['Name: ' + name, 'Email: ' + email, companyRaw ? 'Business: ' + companyRaw : '', 'Meeting format: ' + chosenFormat, goal ? 'About: ' + goal : '', '', 'Sent from the Beyond Automation website.'].filter(Boolean);
+   const subject = 'Consultation request' + (companyRaw ? ` — ${companyRaw}` : '');
+   location.href = `mailto:${config.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+   const confHeading = confirmationEl?.querySelector('h3');
+   if (confHeading) confHeading.textContent = 'Your email app should have opened';
+   if (confirmationDetails) confirmationDetails.textContent = `Thanks, ${name}${company}. Your request is ready in your email app. Press Send there and we’ll reply.`;
+  } else {
+   const confHeading = confirmationEl?.querySelector('h3');
+   if (confHeading) confHeading.textContent = 'Nothing has been sent';
+   if (confirmationDetails) confirmationDetails.textContent = `Thanks, ${name}${company}. This preview does not send anything. Nothing was saved and no booking was made.`;
+  }
   bookingForm.classList.add('hidden');
   confirmationEl?.classList.remove('hidden');
   bookingForm.reset();

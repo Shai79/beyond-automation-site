@@ -1,6 +1,7 @@
 (function () {
   let staff = "I'm afraid I don't know that. Would you like a member of staff to contact you back, to book a free call with the team, or to email us at hello@beyond-automation.co.uk?";
-  let greeting = "Hello! Welcome to Beyond Automation. May I please ask who I'm speaking with?";
+  let greeting =
+    "Hello and welcome to Beyond Automation, where we take care of all your automated services so you can focus on what matters most. May I please ask who I'm speaking with?";
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const api = local ? "http://127.0.0.1:8790" : "https://foothold-engraver-unmade.ngrok-free.dev";
   // Free ngrok blocks browser calls without this header (returns an HTML interstitial).

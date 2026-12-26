@@ -257,7 +257,8 @@
   }
 
   function waitForHome() {
-    if (document.getElementById('header-emblem-host')) boot();
+    // The built pages already contain the text; wait until app.js has replaced it with the live page.
+    if (document.getElementById('header-emblem-host') && !document.querySelector('#app[data-static]')) boot();
     else setTimeout(waitForHome, 50);
   }
 
