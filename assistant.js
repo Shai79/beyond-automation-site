@@ -1,7 +1,7 @@
 (function () {
   let staff = "I'm afraid I don't know that. Would you like a member of staff to contact you back, to book a free call with the team, or to email us at hello@beyond-automation.co.uk?";
   let greeting =
-    "Hello and welcome to Beyond Automation, where we take care of all your automated services so you can focus on what matters most. May I please ask who I'm speaking with?";
+    "Hello and welcome to Solved by Automation, where we take care of all your automated services so you can focus on what matters most. May I please ask who I'm speaking with?";
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const api = local ? "http://127.0.0.1:8790" : "https://foothold-engraver-unmade.ngrok-free.dev";
   // Free ngrok blocks browser calls without this header (returns an HTML interstitial).
@@ -12,11 +12,11 @@
   const root = document.createElement("div");
   root.className = "ba-assist";
   root.innerHTML = `
-    <button type="button" class="ba-greet"><strong>Hi.</strong><span class="ba-greet-copy">Welcome to Beyond Automation</span></button>
+    <button type="button" class="ba-greet"><strong>Hi.</strong><span class="ba-greet-copy">Welcome to Solved by Automation</span></button>
     <section class="ba-panel" hidden>
       <header class="ba-head">
         <img src="/assets/mark.png" alt="">
-        <div><p class="name">Beyond Automation</p><p class="role">Assistant</p></div>
+        <div><p class="name">Solved by Automation</p><p class="role">Assistant</p></div>
         <button type="button" class="ba-close" aria-label="Close chat">×</button>
       </header>
       <ol class="ba-log"></ol>
@@ -75,7 +75,7 @@
 
   function bookingButtonsFromText(text) {
     const value = String(text || "");
-    const match = value.match(/https?:\/\/[^\s]*beyond-automation\.co\.uk\/book[^\s]*/i);
+    const match = value.match(/https?:\/\/[^\s]*solvedbyautomation\.co\.uk\/book[^\s]*/i);
     if (match || /choose a (different )?date|earliest I have|free slot on the diary/i.test(value)) {
       return [
         { text: "Choose a date and time", url: match ? match[0].replace(/[.,;:!?)]+$/, "") : bookUrl },
@@ -430,7 +430,7 @@
       theirNumber = number;
       theirNumber = number;
       add("you", number);
-      await deliver(lastReply || "Beyond Automation will send answers to this number.");
+      await deliver(lastReply || "Solved by Automation will send answers to this number.");
       return;
     }
     askNumber = false;
