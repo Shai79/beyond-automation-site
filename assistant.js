@@ -70,7 +70,7 @@
     return item;
   }
 
-  const bookUrl = "https://beyond-automation.co.uk/book";
+  const bookUrl = "https://solvedbyautomation.co.uk/book";
   const mailUrl = "mailto:hello@beyond-automation.co.uk";
 
   function bookingButtonsFromText(text) {

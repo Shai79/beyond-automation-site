@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://beyond-automation.co.uk/sitemap.xml
+Sitemap: https://solvedbyautomation.co.uk/sitemap.xml
