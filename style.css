@@ -1275,3 +1275,57 @@ body.is-explainers .cta-strip>.icon{color:var(--cyan)}
 .explainer-stage{order:1}
 }
 
+/* ── Pricing page ─────────────────────────────────────── */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pricing-section-heading{font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:700;letter-spacing:-.03em;margin-bottom:36px}
+
+/* Price list */
+.price-list{list-style:none;padding:0;margin:0 0 36px;border-top:1px solid var(--line)}
+.price-row{display:flex;justify-content:space-between;align-items:start;gap:40px;padding:22px 0;border-bottom:1px solid var(--line)}
+.price-row-left{flex:1}.price-row-left strong{display:block;font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.price-row-left span{font-size:.9rem;color:var(--muted);line-height:1.6}
+.price-row-right{flex-shrink:0;text-align:right}.price-row-right strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.price-row-right span{font-size:.88rem;color:var(--muted)}
+.price-footnotes{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.price-footnotes li{font-size:.88rem;color:var(--muted);padding-left:16px;position:relative}
+.price-footnotes li::before{content:'—';position:absolute;left:0;color:var(--line)}
+
+/* What you get — steps (reuses .process-list) */
+.pricing-steps{max-width:680px;margin:0 auto}
+
+/* Payment terms */
+.pricing-section-heading+.check-list{margin-top:0}
+
+/* Tools section */
+.pricing-tools-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.pricing-tools-header h2{margin-bottom:0}
+.tools-filters{display:flex;gap:8px;flex-wrap:wrap}
+.tools-filter{padding:8px 18px;border:1px solid var(--line);border-radius:30px;background:white;color:var(--ink);font-size:.85rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tools-filter:hover{border-color:var(--blue);color:var(--blue)}
+.tools-filter[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.tool-card{border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.tool-name{font-size:.95rem;font-weight:700;margin:0;line-height:1.3}
+.tool-desc{font-size:.82rem;color:var(--muted);line-height:1.5;flex:1;margin:0}
+.tool-badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;margin-top:4px}
+.tool-badge--std{background:#edf5ff;color:#1d4ed8}
+.tool-badge--dp{background:#fdf4ff;color:#7e22ce}
+.tools-finance-note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+
+/* Closing */
+.pricing-close{max-width:600px;margin:0 auto;text-align:center}
+.pricing-close p{color:var(--muted);margin-bottom:28px}
+.pricing-close .button{display:inline-flex}
+
+/* Responsive */
+@media(max-width:1050px){.tools-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.price-row{flex-direction:column;gap:8px}.price-row-right{text-align:left}.tools-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.tools-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .price-cards{grid-template-columns:1fr}
+ .pricing-tools-header{flex-direction:column}
+ .tools-grid{grid-template-columns:repeat(2,1fr)}
+ .pricing-steps{padding-left:0}
+}
+@media(max-width:500px){.tools-grid{grid-template-columns:1fr}}
+

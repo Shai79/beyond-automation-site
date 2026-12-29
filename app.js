@@ -154,9 +154,9 @@ try {
 const route = location.pathname.replace(/\/$/, '') || '/';
 if (route === '/services') location.replace('/');
 const logo = `<div id="header-emblem-host" class="header-emblem-host" aria-hidden="true"></div>`;
-const header = `<header class="site-header"><div class="site-header-inner"><span class="crosshair site-crosshair site-crosshair-left" aria-hidden="true"></span><span class="crosshair site-crosshair site-crosshair-right" aria-hidden="true"></span><a href="/" class="site-brand" aria-label="Solved by Automation home">${logo}</a><nav class="site-nav" aria-label="Primary navigation"><button type="button" data-nav-target="AI Solutions" class="nav-item">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="nav-item">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="nav-item">Custom Systems</button><button type="button" data-nav-target="Projects" class="nav-item">Projects</button><a href="/explainers" class="nav-item nav-link"${route === '/explainers' ? ' aria-current="page"' : ''}>Explainers</a></nav><div class="site-header-actions"><div class="site-clock-wrap"><span class="site-clock-dot"></span><span id="london-time-desktop" class="site-clock">LDN --:--:-- GMT</span></div><a href="/contact" class="site-cta">Get in touch</a><button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="site-menu-toggle"><svg id="icon-hamburger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div><div id="mobile-drawer" class="site-mobile-drawer hidden"><div class="site-mobile-drawer-inner"><button type="button" data-nav-target="AI Solutions" class="site-mobile-link">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="site-mobile-link">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="site-mobile-link">Custom Systems</button><button type="button" data-nav-target="Projects" class="site-mobile-link">Projects</button><a href="/explainers" class="site-mobile-link">Explainers</a><div class="site-mobile-meta"><div class="site-clock-wrap site-clock-wrap-mobile"><span class="site-clock-dot"></span><span id="london-time-mobile" class="site-clock">LDN --:--:-- GMT</span></div><a href="/contact" class="site-cta site-cta-mobile">Get in touch</a></div></div></div></header>`;
+const header = `<header class="site-header"><div class="site-header-inner"><span class="crosshair site-crosshair site-crosshair-left" aria-hidden="true"></span><span class="crosshair site-crosshair site-crosshair-right" aria-hidden="true"></span><a href="/" class="site-brand" aria-label="Solved by Automation home">${logo}</a><nav class="site-nav" aria-label="Primary navigation"><button type="button" data-nav-target="AI Solutions" class="nav-item">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="nav-item">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="nav-item">Custom Systems</button><button type="button" data-nav-target="Projects" class="nav-item">Projects</button><a href="/explainers" class="nav-item nav-link"${route === '/explainers' ? ' aria-current="page"' : ''}>Explainers</a><a href="/pricing" class="nav-item nav-link"${route === '/pricing' ? ' aria-current="page"' : ''}>Pricing</a></nav><div class="site-header-actions"><div class="site-clock-wrap"><span class="site-clock-dot"></span><span id="london-time-desktop" class="site-clock">LDN --:--:-- GMT</span></div><a href="/contact" class="site-cta">Get in touch</a><button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="site-menu-toggle"><svg id="icon-hamburger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div><div id="mobile-drawer" class="site-mobile-drawer hidden"><div class="site-mobile-drawer-inner"><button type="button" data-nav-target="AI Solutions" class="site-mobile-link">AI Solutions</button><button type="button" data-nav-target="Build a POC" class="site-mobile-link">Build a POC</button><button type="button" data-nav-target="Custom Systems" class="site-mobile-link">Custom Systems</button><button type="button" data-nav-target="Projects" class="site-mobile-link">Projects</button><a href="/explainers" class="site-mobile-link">Explainers</a><a href="/pricing" class="site-mobile-link">Pricing</a><div class="site-mobile-meta"><div class="site-clock-wrap site-clock-wrap-mobile"><span class="site-clock-dot"></span><span id="london-time-mobile" class="site-clock">LDN --:--:-- GMT</span></div><a href="/contact" class="site-cta site-cta-mobile">Get in touch</a></div></div></div></header>`;
 const navToast = `<div id="nav-toast" class="nav-toast"><div class="nav-toast-inner"><span class="nav-toast-dot"></span><span id="nav-toast-text" aria-live="polite"></span></div></div>`;
-const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Solved by Automation home"><span>Solved by<br>Automation</span></a><div class="footer-links"><a href="/sign-shops">Sign shops</a><a href="/salon-booking">Salons</a><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>Solved by Automation is a trading name of Rodofilms Ltd, registered in England and Wales, company number 10047253. Registered office: 11 Munford Drive, Swanscombe, England, DA10 0BY.</p></div></footer>`;
+const footer = `<footer><div class="container footer-inner"><a class="brand" href="/" aria-label="Solved by Automation home"><span>Solved by<br>Automation</span></a><div class="footer-links"><a href="/sign-shops">Sign shops</a><a href="/salon-booking">Salons</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms &amp; conditions</a><a href="/contact">Contact us</a><a href="/cookies">Cookies</a></div><p>Solved by Automation is a trading name of Rodofilms Ltd, registered in England and Wales, company number 10047253. Registered office: 11 Munford Drive, Swanscombe, England, DA10 0BY.</p></div></footer>`;
 const cta = `<section class="container"><div class="cta-strip">${icon('calendar')}<div><h2>Let’s explore what automation can do for your business.</h2><p>Start with a free 30-minute phone call. No obligation.</p></div><a class="button" href="/book">Book a Consultation</a></div></section>`;
 const wave = `<div class="wave-art" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="wave w${i}"></i>`).join('')}</div>`;
 const hero = (eyebrow, title, text, extra='') => `<section class="page-hero">${wave}<div class="container"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1>${text ? `<p class="hero-copy">${text}</p>` : ''}${extra}</div></section>`;
@@ -844,14 +844,100 @@ const salonBooking = () => tradePage({
   ['Do you visit in person?', 'Yes, we can meet in London or online.']
  ]
 });
-const pages = {'/':home,'/sign-shops':signShops,'/salon-booking':salonBooking,'/services':home,'/case-study':caseStudy,'/about':about,'/contact':contact,'/book':booking,'/explainers':explainersPage,'/privacy':()=>legal('privacy'),'/terms':()=>legal('terms'),'/cookies':()=>legal('cookies')};
-const titles = {'/':'Solved by Automation | Custom automation for UK small businesses','/sign-shops':'Quote and invoice tool for UK sign shops','/salon-booking':'Booking automation for London salons','/case-study':'Case study','/about':'About us','/contact':'Contact us','/book':'Book a free consultation','/explainers':'Explainers','/privacy':'Privacy information','/terms':'Terms and conditions','/cookies':'Cookies and browser storage'};
+function pricing() {
+ const tools = (typeof PRICING_TOOLS !== 'undefined' && Array.isArray(PRICING_TOOLS)) ? PRICING_TOOLS : [];
+ const toolCard = t => `<article class="tool-card" data-tool-category="${t.category}">
+  <h3 class="tool-name">${t.name}</h3>
+  <p class="tool-desc">${t.desc}</p>
+  <span class="tool-badge tool-badge--${t.tier === 'data-protected' ? 'dp' : 'std'}">${t.tier === 'data-protected' ? 'Data-protected · £999' : 'Standard · £499'}</span>
+ </article>`;
+ const filterBtns = ['All','Operations','Finance','Sales','Marketing','Content'].map((f,i) =>
+  `<button type="button" class="tools-filter" data-tools-filter="${f.toLowerCase()}" aria-pressed="${i===0}">${f}</button>`
+ ).join('');
+ return `${hero('PRICING','Simple prices. Save time on the work that repeats every day.','',`<div class="button-row"><a class="button" href="/contact">Get in touch</a></div>`)}
+<section class="section container">
+ <ul class="price-list">
+  <li class="price-row">
+   <div class="price-row-left"><strong>Standard tool</strong><span>For tools that need little or no sensitive personal data.</span></div>
+   <div class="price-row-right"><strong>£499 set-up</strong><span>then £99 a month</span></div>
+  </li>
+  <li class="price-row">
+   <div class="price-row-left"><strong>Data-protected tool</strong><span>For tools that handle staff records, customer details or private messages. A data protection professional checks the tool before any real data goes in.</span></div>
+   <div class="price-row-right"><strong>£999 set-up</strong><span>then £149.99 a month</span></div>
+  </li>
+  <li class="price-row">
+   <div class="price-row-left"><strong>Bespoke tool or system</strong><span>We quote before we start.</span></div>
+   <div class="price-row-right"><strong>From £499</strong><span>depending on complexity</span></div>
+  </li>
+ </ul>
+ <ul class="price-footnotes">
+  <li>Changes after the first 3 weeks are £50 an hour.</li>
+  <li>VAT at 20% is added to all prices.</li>
+  <li>All prices exclude API costs and cloud storage costs. API costs are what services such as AI and WhatsApp charge each time your tool uses them.</li>
+ </ul>
+</section>
+<section class="section container">
+ <div class="section-heading">
+  <h2>What you get with every tool.</h2>
+ </div>
+ <ol class="process-list pricing-steps">
+  <li><span>Your prototype in 48 to 72 hours.</span><p>The clock starts when you've sent us the details we need.</p></li>
+  <li><span>Two weeks to try it.</span><p>Use it in your business and note what works and what doesn't.</p></li>
+  <li><span>One week of changes.</span><p>We adjust it to fit the way your business works.</p></li>
+ </ol>
+</section>
+<section class="section soft">
+ <div class="container">
+  <h2 class="pricing-section-heading">Payment terms.</h2>
+  <ul class="check-list">
+   <li>${icon('check')}Set-up is paid upfront, before we start your prototype.</li>
+   <li>${icon('check')}Monthly maintenance starts once your final version is ready, 3 weeks after you get your prototype.</li>
+  </ul>
+ </div>
+</section>
+<section class="section container">
+ <div class="tools-filters" role="group" aria-label="Filter tools by category">${filterBtns}</div>
+ <div role="status" id="tools-status" class="sr-only" aria-live="polite"></div>
+ <div class="tools-grid" id="tools-grid">${tools.map(toolCard).join('')}</div>
+ <p class="tools-finance-note">Finance tools prepare figures for you or your accountant to check. They don't replace professional advice.</p>
+</section>
+<section class="section soft">
+ <div class="container">
+  <div class="pricing-close">
+   <h2>Pick the one job that eats your week.</h2>
+   <p>Tell us how you do it today and we'll take it from there.</p>
+   <a class="button" href="/contact">Get in touch</a>
+  </div>
+ </div>
+</section>`;
+}
+function mountPricingFilters() {
+ const btns = document.querySelectorAll('[data-tools-filter]');
+ const cards = document.querySelectorAll('[data-tool-category]');
+ const status = document.getElementById('tools-status');
+ btns.forEach(btn => {
+  btn.addEventListener('click', () => {
+   const filter = btn.dataset.toolsFilter;
+   btns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+   let shown = 0;
+   cards.forEach(card => {
+    const visible = filter === 'all' || card.dataset.toolCategory === filter;
+    card.hidden = !visible;
+    if (visible) shown++;
+   });
+   if (status) status.textContent = `Showing ${shown} tool${shown !== 1 ? 's' : ''}`;
+  });
+ });
+}
+const pages = {'/':home,'/sign-shops':signShops,'/salon-booking':salonBooking,'/services':home,'/case-study':caseStudy,'/about':about,'/contact':contact,'/book':booking,'/explainers':explainersPage,'/pricing':pricing,'/privacy':()=>legal('privacy'),'/terms':()=>legal('terms'),'/cookies':()=>legal('cookies')};
+const titles = {'/':'Solved by Automation | Custom automation for UK small businesses','/sign-shops':'Quote and invoice tool for UK sign shops','/salon-booking':'Booking automation for London salons','/case-study':'Case study','/about':'About us','/contact':'Contact us','/book':'Book a free consultation','/explainers':'Explainers','/pricing':'Pricing','/privacy':'Privacy information','/terms':'Terms and conditions','/cookies':'Cookies and browser storage'};
 document.title = route === '/' ? titles['/'] : `${titles[route] || 'Page not found'} | Solved by Automation`;
 document.body.classList.toggle('is-home', route === '/');
 document.body.classList.toggle('is-explainers', route === '/explainers');
 $('#app').innerHTML = header + `<main id="main">${(pages[route] || (()=>hero('PAGE NOT FOUND',"Let's get you back on track.",'', '<a class="button" href="/">Go home</a>')))()}</main>` + navToast + footer;
 $('#app').removeAttribute('data-static');
 if (route === '/explainers') mountExplainerPlayer();
+if (route === '/pricing') mountPricingFilters();
 $('#clear-questionnaire')?.addEventListener('click',()=>{try{sessionStorage.removeItem('beyond-questionnaire');$('#storage-status').textContent='Your saved questionnaire has been cleared.';}catch{$('#storage-status').textContent='Please clear this site’s storage in your browser settings.'}});
 drawHomeMark();
 animatePath();
